@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜定期顧客・継続フォロー管理</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;color:#243044;background:#f4f6f9}*{box-sizing:border-box}body{margin:0}header{background:#17324d;color:white;padding:22px max(18px,calc((100% - 1180px)/2))}header h1{font-size:22px;margin:0 0 6px}header p{margin:0;color:#d8e4ef;font-size:13px}.wrap{max-width:1180px;margin:22px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:white;border:1px solid #e1e6ed;border-radius:12px;padding:16px}.stat small{color:#667085}.stat strong{display:block;font-size:26px;margin-top:5px}.layout{display:grid;grid-template-columns:380px 1fr;gap:16px}.panel h2{font-size:17px;margin:0 0 14px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#526174;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}textarea{min-height:72px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{border:0;border-radius:7px;padding:10px 13px;background:#1c527a;color:white;font-weight:600;cursor:pointer}button.secondary{background:#e8edf3;color:#243044}button.danger{background:#a83232}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:180px}.list{display:grid;gap:10px}.item{border:1px solid #e2e8f0;border-radius:9px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:10px}.item h3{font-size:15px;margin:0 0 5px}.muted{font-size:12px;color:#64748b;line-height:1.6}.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#edf2f7;font-size:11px;margin:2px}.late{background:#fee2e2;color:#991b1b}.today{background:#fef3c7;color:#92400e}.soon{background:#dbeafe;color:#1e40af}.empty{padding:28px;text-align:center;color:#64748b;border:1px dashed #cbd5e1;border-radius:9px}.note{font-size:12px;color:#64748b;line-height:1.6;margin-top:14px}@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>第15段階｜定期顧客管理・継続フォロー計画システム</p></header>
+<main class="wrap">
+<section class="stats">
+<div class="stat"><small>登録顧客・フォロー</small><strong id="countAll">0</strong></div>
+<div class="stat"><small>本日期限</small><strong id="countToday">0</strong></div>
+<div class="stat"><small>期限超過</small><strong id="countLate">0</strong></div>
+<div class="stat"><small>今後30日以内</small><strong id="countSoon">0</strong></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2 id="formTitle">フォロー計画を登録</h2>
+<form id="followForm">
+<input type="hidden" id="editId">
+<div class="field"><label for="customer">顧客名 *</label><input id="customer" required placeholder="例：山田 太郎"></div>
+<div class="field"><label for="customerNo">顧客番号</label><input id="customerNo" placeholder="任意"></div>
+<div class="field"><label for="topic">相談テーマ *</label><input id="topic" required placeholder="例：家計見直し・保険・年金"></div>
+<div class="two">
+<div class="field"><label for="due">次回フォロー日 *</label><input id="due" type="date" required></div>
+<div class="field"><label for="cycle">繰り返し周期</label><select id="cycle"><option value="none">繰り返しなし</option><option value="1m">毎月</option><option value="3m">3か月ごと</option><option value="6m">6か月ごと</option><option value="12m">年1回</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="method">連絡方法</label><select id="method"><option>メール</option><option>電話</option><option>オンライン面談</option><option>対面</option><option>郵送</option></select></div>
+<div class="field"><label for="status">対応状況</label><select id="status"><option>予定</option><option>連絡済み</option><option>日程調整中</option><option>完了</option><option>保留</option></select></div>
+</div>
+<div class="field"><label for="owner">担当者</label><input id="owner" placeholder="担当者名"></div>
+<div class="field"><label for="memo">確認事項・対応メモ</label><textarea id="memo" placeholder="前回からの変化、確認資料、次回の確認事項など"></textarea></div>
+<div class="btns"><button type="submit">保存する</button><button type="button" class="secondary" id="clearBtn">入力をクリア</button></div>
+</form>
+<p class="note">完了登録時に「次回予定を作成」を実行すると、設定した周期で次回日を自動計算します。月末をまたぐ場合は翌月末日を超えないよう調整します。</p>
+</section>
+<section class="panel">
+<h2>フォロー予定一覧</h2>
+<div class="toolbar"><input id="search" placeholder="顧客名・番号・テーマで検索"><select id="filter"><option value="all">すべて</option><option>予定</option><option>連絡済み</option><option>日程調整中</option><option>完了</option><option>保留</option><option value="late">期限超過</option><option value="today">本日期限</option></select></div>
+<div class="btns" style="margin:0 0 12px"><button class="secondary" id="exportCsv">CSV出力</button><button class="secondary" id="backup">JSONバックアップ</button><button class="secondary" id="restore">JSON読込</button><input type="file" id="fileInput" accept="application/json" hidden></div>
+<div class="list" id="items"></div>
+<p class="note">データはこのブラウザ内（localStorage）に保存されます。別端末との同期、メール送信、リマインダー通知、既存顧客管理アプリとの自動連携は行いません。定期的にJSONバックアップを保存してください。</p>
+</section>
+</div></main>
+<script>
+const KEY='jinpachi_fp_follow_plans_v1';
+let rows=[];try{rows=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(rows))rows=[]}catch(e){rows=[]}
+const $=id=>document.getElementById(id), today=()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}, iso=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+function persist(){localStorage.setItem(KEY,JSON.stringify(rows));render()}
+function shiftDate(s,months){let d=new Date(s+'T12:00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return iso(d)}
+function clearForm(){ $('followForm').reset();$('editId').value='';$('formTitle').textContent='フォロー計画を登録';$('due').value=iso(new Date(Date.now()+7*86400000));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stateClass(date){let t=iso(today());if(date<t)return 'late';if(date===t)return 'today';let limit=new Date(today());limit.setDate(limit.getDate()+30);if(date<=iso(limit))return 'soon';return ''}
+function render(){let t=iso(today()),limit=new Date(today());limit.setDate(limit.getDate()+30);let end=iso(limit),active=rows.filter(r=>r.status!=='完了');$('countAll').textContent=rows.length;$('countToday').textContent=active.filter(r=>r.due===t).length;$('countLate').textContent=active.filter(r=>r.due<t).length;$('countSoon').textContent=active.filter(r=>r.due>=t&&r.due<=end).length;
+let q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+let data=rows.filter(r=>[r.customer,r.customerNo,r.topic,r.memo,r.owner].join(' ').toLowerCase().includes(q)).filter(r=>f==='all'||(f==='late'&&r.status!=='完了'&&r.due<t)||(f==='today'&&r.status!=='完了'&&r.due===t)||r.status===f).sort((a,b)=>a.due.localeCompare(b.due));
+$('items').innerHTML=data.length?data.map(r=>{let cl=r.status==='完了'?'':stateClass(r.due);return `<article class="item"><div><h3>${esc(r.customer)} <span class="tag">${esc(r.status)}</span> <span class="tag ${cl}">${esc(r.due)}</span></h3><div class="muted">顧客番号：${esc(r.customerNo||'—')} ／ テーマ：${esc(r.topic)}<br>周期：${esc(({none:'なし','1m':'毎月','3m':'3か月','6m':'6か月','12m':'年1回'})[r.cycle])} ／ 方法：${esc(r.method)} ／ 担当：${esc(r.owner||'—')}<br>${esc(r.memo||'メモなし')}</div></div><div class="btns" style="align-content:start;justify-content:end"><button class="secondary" onclick="editRow('${r.id}')">編集</button>${r.status!=='完了'?`<button onclick="completeRow('${r.id}')">完了・次回作成</button>`:''}<button class="danger" onclick="deleteRow('${r.id}')">削除</button></div></article>`}).join(''):'<div class="empty">該当するフォロー予定はありません。</div>'}
+$('followForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value;let obj={id:id||crypto.randomUUID(),customer:$('customer').value.trim(),customerNo:$('customerNo').value.trim(),topic:$('topic').value.trim(),due:$('due').value,cycle:$('cycle').value,method:$('method').value,status:$('status').value,owner:$('owner').value.trim(),memo:$('memo').value.trim(),updated:new Date().toISOString()};if(id){let i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]=obj}else rows.push(obj);persist();clearForm()});
+window.editRow=id=>{let r=rows.find(x=>x.id===id);if(!r)return;Object.keys(r).forEach(k=>{if($(k))$(k).value=r[k]});$('editId').value=id;$('formTitle').textContent='フォロー計画を編集';window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteRow=id=>{if(confirm('このフォロー計画を削除しますか？')){rows=rows.filter(x=>x.id!==id);persist()}};
+window.completeRow=id=>{let r=rows.find(x=>x.id===id);if(!r)return;r.status='完了';r.updated=new Date().toISOString();if(r.cycle!=='none'){let m=({'1m':1,'3m':3,'6m':6,'12m':12})[r.cycle],next=shiftDate(r.due,m);rows.push({...r,id:crypto.randomUUID(),due:next,status:'予定',memo:'前回フォローからの継続。'+(r.memo||''),updated:new Date().toISOString()});}persist()};
+$('clearBtn').onclick=clearForm;$('search').oninput=render;$('filter').onchange=render;
+$('exportCsv').onclick=()=>{let cols=['customer','customerNo','topic','due','cycle','method','status','owner','memo'];let csv=[cols.join(','),...rows.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');download('\ufeff'+csv,'jinpachi_follow_plans.csv','text/csv;charset=utf-8')};
+$('backup').onclick=()=>download(JSON.stringify({version:1,exportedAt:new Date().toISOString(),rows},null,2),'jinpachi_follow_backup.json','application/json');
+$('restore').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.rows;if(!Array.isArray(arr))throw Error('形式が違います');if(confirm(`${arr.length}件を読み込みます。現在のデータは置き換わります。よろしいですか？`)){rows=arr;persist()}}catch(err){alert('読込に失敗しました：'+err.message)}e.target.value=''};
+function download(content,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+clearForm();render();
+</script></body></html>

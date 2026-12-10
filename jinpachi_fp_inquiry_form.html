@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜相談受付フォーム</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#142b45;color:white;padding:24px max(16px,calc((100% - 980px)/2))}h1{margin:0 0 5px;font-size:clamp(22px,4vw,30px)}header p{margin:0;color:#d7e4f2}
+main{max-width:980px;margin:22px auto;padding:0 16px 45px}.intro,.panel{background:white;border:1px solid #dce4ed;border-radius:12px;padding:18px;margin-bottom:15px}.intro{line-height:1.7}
+h2{font-size:19px;color:#173b5c;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field.full{grid-column:1/-1}.field label{display:block;font-size:14px;font-weight:600;color:#40546a;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}.field textarea{min-height:110px;resize:vertical}.required{color:#b42318;font-size:12px;margin-left:5px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{display:flex;gap:8px;align-items:flex-start;background:#f7f9fc;padding:9px;border-radius:7px;font-size:14px}.check input{margin-top:4px}
+.btn{border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:#1769aa;color:white}.secondary{background:#e7edf4;color:#263b52}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.notice{background:#fff4df;border:1px solid #e9d29c;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}.success{background:#eaf7ef;border:1px solid #b8dfc6;padding:14px;border-radius:9px;color:#155c35}.muted{font-size:12px;color:#6b7c8f;line-height:1.6}
+.admin{margin-top:26px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toolbar input{flex:1;min-width:160px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e4eaf0;text-align:left;vertical-align:top}th{background:#f4f7fa}.tablewrap{overflow:auto}
+footer{max-width:980px;margin:0 auto;padding:0 16px 28px;font-size:12px;color:#68798c}
+@media(max-width:620px){.grid,.checks{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media print{header{background:white;color:#142b45;padding:10px 0}header p{color:#333}main{margin:0}.admin,.actions,.notice{display:none!important}.panel,.intro{box-shadow:none}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>相談受付・お問い合わせフォーム</p></header>
+<main>
+<section class="intro">
+<h2>お金に関するご相談を受け付けています</h2>
+家計の見直し、将来の生活設計、資産形成、保険、年金、個人事業主の資金計画などについて、まずは相談内容をお知らせください。内容を確認後、相談の進め方や必要資料をご案内します。
+</section>
+<section class="panel">
+<h2>相談受付フォーム</h2>
+<form id="requestForm">
+<div class="grid">
+<div class="field"><label for="name">お名前<span class="required">必須</span></label><input id="name" required maxlength="80" autocomplete="name"></div>
+<div class="field"><label for="kana">フリガナ</label><input id="kana" maxlength="100"></div>
+<div class="field"><label for="email">メールアドレス<span class="required">必須</span></label><input id="email" type="email" required maxlength="150" autocomplete="email"></div>
+<div class="field"><label for="phone">電話番号（任意）</label><input id="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+<div class="field"><label for="contact">希望連絡方法</label><select id="contact"><option>メール</option><option>電話</option><option>オンライン面談</option></select></div>
+<div class="field"><label for="time">連絡希望時間帯（任意）</label><select id="time"><option>指定なし</option><option>午前</option><option>午後</option><option>夕方以降</option></select></div>
+<div class="field full"><label>相談したい内容<span class="required">必須・複数選択可</span></label>
+<div class="checks" id="topics">
+<label class="check"><input type="checkbox" value="家計・支出の見直し">家計・支出の見直し</label>
+<label class="check"><input type="checkbox" value="ライフプラン・教育・住宅">ライフプラン・教育・住宅</label>
+<label class="check"><input type="checkbox" value="資産形成・運用">資産形成・運用</label>
+<label class="check"><input type="checkbox" value="保険・保障">保険・保障</label>
+<label class="check"><input type="checkbox" value="年金・社会保障">年金・社会保障</label>
+<label class="check"><input type="checkbox" value="個人事業主・経営者の資金計画">個人事業主・経営者の資金計画</label>
+<label class="check"><input type="checkbox" value="継続相談・定期点検">継続相談・定期点検</label>
+<label class="check"><input type="checkbox" value="その他">その他</label>
+</div></div>
+<div class="field"><label for="method">希望する相談方法</label><select id="method"><option>オンライン</option><option>電話</option><option>対面（対応可否を確認）</option><option>まずはメールで相談</option></select></div>
+<div class="field"><label for="budget">相談予算（任意）</label><select id="budget"><option>未定・相談して決めたい</option><option>無料の初回案内を希望</option><option>5,000円以内</option><option>5,000円～10,000円</option><option>10,000円～30,000円</option><option>内容に応じて検討</option></select></div>
+<div class="field full"><label for="message">相談内容・現在困っていること<span class="required">必須</span></label><textarea id="message" required maxlength="3000" placeholder="差し支えない範囲でご記入ください。口座番号・マイナンバー・パスワード等は入力しないでください。"></textarea></div>
+<div class="field full"><label for="availability">相談可能な日時（任意）</label><input id="availability" maxlength="200" placeholder="例：平日午後、土曜日午前など"></div>
+</div>
+<div class="notice"><b>個人情報について</b><br>このデモフォームは送信内容をこのブラウザ内に一時表示するだけで、事務所へ送信しません。氏名・連絡先・相談内容などの実データを入力しないでください。実運用には、送信先サーバー、通信・保存時の安全管理、利用目的・保存期間・第三者提供等を定めたプライバシーポリシーが必要です。</div>
+<div class="field" style="margin-top:13px"><label class="check"><input type="checkbox" id="agree" required>個人情報の利用目的・取扱いに関する説明を確認しました（デモ用確認欄）</label></div>
+<div class="actions"><button class="btn" type="submit">受付内容を確認する</button><button class="btn secondary" type="reset">入力をクリア</button></div>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="panel admin">
+<h2>受付内容の確認（デモ機能）</h2>
+<p class="muted">このブラウザで作成したデモ受付データのみ表示します。実際の問い合わせ受信箱ではありません。</p>
+<div class="toolbar"><input id="adminSearch" placeholder="氏名・メールで検索"><button class="btn secondary" id="downloadCsv">CSV出力</button><button class="btn secondary" id="clearDemo">デモデータ削除</button></div>
+<div class="tablewrap"><table><thead><tr><th>受付日時</th><th>氏名・連絡先</th><th>相談テーマ</th><th>相談内容</th></tr></thead><tbody id="requests"></tbody></table></div>
+</section>
+</main>
+<footer>博多じんぱちFP事務所｜相談受付の試作版。送信機能・自動返信・担当者通知・予約連携は未接続です。</footer>
+<script>
+const STORE='jinpachi_fp_inquiries_demo_v1';let data=[];
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{let x=JSON.parse(localStorage.getItem(STORE)||'[]');data=Array.isArray(x)?x:[]}catch(e){data=[]}render();}
+function render(){let q=$('adminSearch').value.toLowerCase().trim();let arr=data.filter(x=>(x.name+x.email).toLowerCase().includes(q)).slice().reverse();$('requests').innerHTML=arr.length?arr.map(x=>`<tr><td>${esc(x.created)}</td><td><b>${esc(x.name)}</b><br>${esc(x.email)}<br>${esc(x.phone)}</td><td>${esc(x.topics.join('、'))}</td><td>${esc(x.message)}</td></tr>`).join(''):'<tr><td colspan="4">デモ受付データはありません。</td></tr>';}
+$('requestForm').onsubmit=e=>{e.preventDefault();let topics=[...document.querySelectorAll('#topics input:checked')].map(x=>x.value);if(!topics.length){alert('相談したい内容を1つ以上選択してください。');return;}
+const item={id:'Q'+Date.now().toString(36),created:new Date().toLocaleString('ja-JP'),name:$('name').value.trim(),kana:$('kana').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),contact:$('contact').value,time:$('time').value,topics,method:$('method').value,budget:$('budget').value,message:$('message').value.trim(),availability:$('availability').value.trim()};
+$('result').innerHTML=`<div class="success"><b>入力内容を受け付けました（デモ表示）</b><p>氏名：${esc(item.name)}<br>相談内容：${esc(topics.join('、'))}<br>希望連絡方法：${esc(item.contact)}</p><p>これは画面内のデモ受付です。事務所への送信・受付完了通知は行われていません。</p><div class="actions"><button class="btn secondary" id="saveDemo">この端末にデモ保存</button><button class="btn secondary" id="copySummary">受付内容をコピー</button></div></div>`;
+$('saveDemo').onclick=()=>{data.push(item);localStorage.setItem(STORE,JSON.stringify(data));render();alert('このブラウザにデモデータを保存しました。');};
+$('copySummary').onclick=()=>{let t=`氏名：${item.name}\nメール：${item.email}\n電話：${item.phone}\nテーマ：${topics.join('、')}\n相談方法：${item.method}\n相談内容：${item.message}`;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('受付内容をコピーしました。')).catch(()=>alert('コピーできませんでした。'));else alert('この環境ではコピー機能を利用できません。');};
+};
+$('adminSearch').oninput=render;
+$('clearDemo').onclick=()=>{if(!confirm('このブラウザに保存したデモ受付データを削除しますか？'))return;data=[];localStorage.removeItem(STORE);render();};
+$('downloadCsv').onclick=()=>{let rows=[['受付日時','氏名','フリガナ','メール','電話','希望連絡','連絡時間','相談テーマ','相談方法','予算','相談内容','希望日時'],...data.map(x=>[x.created,x.name,x.kana,x.email,x.phone,x.contact,x.time,x.topics.join('、'),x.method,x.budget,x.message,x.availability])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='jinpachi_fp_inquiries_demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+load();
+</script></body></html>

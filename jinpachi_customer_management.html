@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜顧客管理・相談履歴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#142b45;color:#fff;padding:22px max(16px,calc((100% - 1180px)/2))}h1{font-size:clamp(21px,4vw,29px);margin:0 0 5px}header p{margin:0;color:#d7e4f2}
+main{max-width:1180px;margin:20px auto;padding:0 16px 45px}.notice{background:#fff4df;border:1px solid #e9d29c;padding:12px 14px;border-radius:9px;font-size:13px;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px}.panel{background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:16px;box-shadow:0 2px 8px #142b4508;min-width:0}
+h2{font-size:18px;color:#173b5c;margin:0 0 13px}h3{font-size:15px;margin:15px 0 8px;color:#29445e}
+.field{margin-bottom:10px}.field label{display:block;font-size:13px;color:#536579;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}.field textarea{min-height:82px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:8px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer;background:#1769aa;color:white}.btn.secondary{background:#e7edf4;color:#263b52}.btn.danger{background:#a83232}.btn.small{padding:6px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:160px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.list{display:flex;flex-direction:column;gap:7px;max-height:620px;overflow:auto}.client{border:1px solid #e1e7ee;border-radius:9px;padding:10px;text-align:left;background:white;cursor:pointer;color:inherit}.client.active{border-color:#1769aa;background:#eef6fc}.client strong{display:block}.client small{color:#65768a}.empty{color:#718096;font-size:13px;padding:12px}
+.history{border-top:1px solid #e4eaf0;margin-top:14px;padding-top:10px}.entry{border:1px solid #e1e7ee;border-radius:8px;padding:10px;margin:8px 0}.entry-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.entry p{white-space:pre-wrap;margin:7px 0;font-size:14px}.tag{font-size:11px;background:#edf3f8;padding:3px 7px;border-radius:20px;color:#39536b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#f1f6fb;border-radius:8px;padding:10px}.stat small{display:block;color:#607286}.stat strong{font-size:20px}
+.muted{font-size:12px;color:#6b7c8f;line-height:1.6}footer{font-size:12px;color:#68798c;margin-top:16px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.list{max-height:260px}}@media print{header{background:white;color:#142b45;padding:10px 0}header p{color:#333}main{margin:0;padding:0}.no-print,.notice{display:none}.layout{display:block}.panel{box-shadow:none;border:0}.list{display:none}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>顧客管理・相談履歴システム</p></header>
+<main>
+<div class="notice"><b>個人情報の取扱い：</b>この試作版は入力データを利用中のブラウザ内（localStorage）に保存します。サーバー送信・暗号化・複数端末同期はありません。共有PCでの利用を避け、端末のアクセス制限とバックアップを行ってください。実顧客情報を登録する前に、正式なプライバシーポリシー・安全管理体制を整備してください。</div>
+<div class="stats">
+ <div class="stat"><small>登録顧客数</small><strong id="count">0</strong></div>
+ <div class="stat"><small>相談記録数</small><strong id="records">0</strong></div>
+ <div class="stat"><small>今月の相談</small><strong id="monthCount">0</strong></div>
+</div>
+<div class="layout">
+<aside class="panel">
+<h2>顧客一覧</h2>
+<div class="toolbar"><input id="search" placeholder="氏名・顧客番号・電話で検索"><button class="btn small" id="new">新規登録</button></div>
+<div class="list" id="clientList"></div>
+<div class="actions no-print"><button class="btn secondary small" id="exportJson">全データJSON保存</button><label class="btn secondary small" for="importFile">JSON読込</label><input id="importFile" type="file" accept=".json,application/json" hidden><button class="btn secondary small" id="exportCsv">顧客CSV</button></div>
+<p class="muted">JSONは相談履歴を含むバックアップです。読込時は現在の登録データに追加・更新します。</p>
+</aside>
+<section class="panel">
+<h2 id="formTitle">顧客情報</h2>
+<form id="clientForm">
+<input type="hidden" id="clientId">
+<div class="row">
+<div class="field"><label for="name">氏名 *</label><input id="name" required maxlength="80"></div>
+<div class="field"><label for="kana">フリガナ</label><input id="kana" maxlength="100"></div>
+</div>
+<div class="row">
+<div class="field"><label for="customerNo">顧客番号</label><input id="customerNo" maxlength="40" placeholder="未入力なら自動採番"></div>
+<div class="field"><label for="status">対応状況</label><select id="status"><option>新規</option><option>相談中</option><option>継続</option><option>保留</option><option>終了</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label for="phone">電話番号</label><input id="phone" type="tel" maxlength="40"></div>
+<div class="field"><label for="email">メールアドレス</label><input id="email" type="email" maxlength="120"></div>
+</div>
+<div class="row">
+<div class="field"><label for="contact">希望連絡方法</label><select id="contact"><option>メール</option><option>電話</option><option>オンライン面談</option><option>郵送</option><option>その他</option></select></div>
+<div class="field"><label for="nextDate">次回連絡予定日</label><input id="nextDate" type="date"></div>
+</div>
+<div class="field"><label for="memo">顧客メモ（必要最小限）</label><textarea id="memo" maxlength="2000" placeholder="相談上必要な事項のみ記録"></textarea></div>
+<div class="actions no-print"><button class="btn" type="submit">顧客情報を保存</button><button class="btn secondary" type="button" id="clearForm">入力クリア</button><button class="btn danger" type="button" id="deleteClient">この顧客を削除</button></div>
+</form>
+<div id="historyArea" class="history"><p class="muted">顧客を選択すると相談履歴を表示します。</p></div>
+</section>
+</div>
+<footer>博多じんぱちFP事務所｜顧客情報・相談履歴の管理補助ツール。記録内容・保存期間・アクセス権限は事務所の運用規程に従って管理してください。</footer>
+</main>
+<script>
+const KEY='jinpachi_fp_customers_v1';
+let customers=[],selected=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');customers=Array.isArray(x)?x:[]}catch(e){customers=[]}render();}
+function persist(){localStorage.setItem(KEY,JSON.stringify(customers));render();}
+function id(){return 'C'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}
+function updateStats(){let all=customers.reduce((n,c)=>n+(c.history||[]).length,0),month=today().slice(0,7);$('count').textContent=customers.length;$('records').textContent=all;$('monthCount').textContent=customers.reduce((n,c)=>n+(c.history||[]).filter(h=>(h.date||'').startsWith(month)).length,0);}
+function render(){
+ updateStats();const q=$('search').value.trim().toLowerCase();
+ const filtered=customers.filter(c=>[c.name,c.kana,c.no,c.phone,c.email].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ja'));
+ $('clientList').innerHTML=filtered.length?filtered.map(c=>`<button class="client ${selected===c.id?'active':''}" data-id="${esc(c.id)}"><strong>${esc(c.name)}</strong><small>${esc(c.no||'番号未設定')} ・ ${esc(c.status||'')}</small><br><small>次回連絡：${esc(c.nextDate||'未設定')}</small></button>`).join(''):'<div class="empty">該当する顧客はいません。</div>';
+ document.querySelectorAll('.client').forEach(b=>b.onclick=()=>selectClient(b.dataset.id));
+ if(selected&&!customers.some(c=>c.id===selected)){selected=null;$('historyArea').innerHTML='<p class="muted">顧客を選択すると相談履歴を表示します。</p>';}
+}
+function clearForm(){ $('clientForm').reset();$('clientId').value='';$('formTitle').textContent='顧客情報';$('deleteClient').disabled=true;$('historyArea').innerHTML='<p class="muted">顧客を選択すると相談履歴を表示します。</p>';selected=null;render();}
+function selectClient(cid){
+ const c=customers.find(x=>x.id===cid);if(!c)return;selected=cid;
+ $('clientId').value=c.id;$('name').value=c.name||'';$('kana').value=c.kana||'';$('customerNo').value=c.no||'';$('status').value=c.status||'新規';$('phone').value=c.phone||'';$('email').value=c.email||'';$('contact').value=c.contact||'メール';$('nextDate').value=c.nextDate||'';$('memo').value=c.memo||'';
+ $('formTitle').textContent='顧客情報の編集';$('deleteClient').disabled=false;renderHistory(c);render();
+}
+function renderHistory(c){
+ const entries=(c.history||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('historyArea').innerHTML=`<h3>相談履歴・対応記録（${entries.length}件）</h3>
+ <form id="historyForm" class="no-print">
+ <div class="row"><div class="field"><label>相談日</label><input type="date" id="hDate" value="${today()}" required></div><div class="field"><label>相談方法</label><select id="hType"><option>オンライン</option><option>電話</option><option>メール</option><option>対面</option><option>その他</option></select></div></div>
+ <div class="field"><label>相談テーマ</label><input id="hTopic" maxlength="120" placeholder="例：家計・ライフプラン"></div>
+ <div class="field"><label>相談内容・確認事項</label><textarea id="hContent" maxlength="4000" required></textarea></div>
+ <div class="field"><label>対応内容・次のアクション</label><textarea id="hAction" maxlength="4000"></textarea></div>
+ <div class="row"><div class="field"><label>担当者</label><input id="hStaff" maxlength="80" placeholder="担当者名"></div><div class="field"><label>次回対応日</label><input id="hNext" type="date"></div></div>
+ <button class="btn" type="submit">相談記録を追加</button></form>
+ <div>${entries.length?entries.map(h=>`<article class="entry"><div class="entry-head"><b>${esc(h.date)}｜${esc(h.topic||'相談記録')}</b><span class="tag">${esc(h.type||'')}</span></div><p><b>相談内容：</b>${esc(h.content)}</p><p><b>対応・次のアクション：</b>${esc(h.action||'未記入')}</p><small>担当：${esc(h.staff||'未設定')}　次回：${esc(h.next||'未設定')}</small><div class="actions no-print"><button class="btn danger small" data-del-history="${esc(h.id)}">この記録を削除</button></div></article>`).join(''):'<p class="empty">相談記録はまだありません。</p>'}</div>`;
+ $('historyForm').onsubmit=e=>{e.preventDefault();const current=customers.find(x=>x.id===selected);if(!current)return;current.history=current.history||[];current.history.push({id:id(),date:$('hDate').value,type:$('hType').value,topic:$('hTopic').value.trim(),content:$('hContent').value.trim(),action:$('hAction').value.trim(),staff:$('hStaff').value.trim(),next:$('hNext').value});persist();selectClient(current.id);};
+ document.querySelectorAll('[data-del-history]').forEach(b=>b.onclick=()=>{if(!confirm('この相談記録を削除しますか？'))return;const current=customers.find(x=>x.id===selected);current.history=current.history.filter(h=>h.id!==b.dataset.delHistory);persist();selectClient(current.id);});
+}
+$('clientForm').onsubmit=e=>{e.preventDefault();let cid=$('clientId').value;let c=customers.find(x=>x.id===cid);if(!c){c={id:id(),created:today(),history:[]};customers.push(c);}
+ Object.assign(c,{name:$('name').value.trim(),kana:$('kana').value.trim(),no:$('customerNo').value.trim()||('JFP-'+String(customers.length).padStart(5,'0')),status:$('status').value,phone:$('phone').value.trim(),email:$('email').value.trim(),contact:$('contact').value,nextDate:$('nextDate').value,memo:$('memo').value.trim(),updated:today()});
+ selected=c.id;persist();selectClient(c.id);alert('顧客情報を保存しました。');};
+$('new').onclick=clearForm;$('clearForm').onclick=clearForm;$('search').oninput=render;
+$('deleteClient').onclick=()=>{if(!selected)return;const c=customers.find(x=>x.id===selected);if(!confirm(`「${c.name}」と相談履歴をすべて削除します。よろしいですか？`))return;customers=customers.filter(x=>x.id!==selected);clearForm();persist();};
+function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('exportJson').onclick=()=>download('jinpachi_fp_customer_backup.json',JSON.stringify({version:1,exported:new Date().toISOString(),customers},null,2),'application/json');
+$('exportCsv').onclick=()=>{const rows=[['顧客番号','氏名','フリガナ','対応状況','電話','メール','連絡方法','次回連絡日','登録日','更新日','相談記録数']];customers.forEach(c=>rows.push([c.no,c.name,c.kana,c.status,c.phone,c.email,c.contact,c.nextDate,c.created,c.updated,(c.history||[]).length]));const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('jinpachi_fp_customers.csv',csv,'text/csv;charset=utf-8');};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),arr=Array.isArray(data)?data:data.customers;if(!Array.isArray(arr))throw Error();if(!confirm(`${arr.length}件のデータを読み込みます。同じ顧客IDは上書きします。続けますか？`))return;arr.forEach(item=>{if(!item||!item.id||!item.name)return;const i=customers.findIndex(c=>c.id===item.id);if(i>=0)customers[i]=item;else customers.push(item);});persist();alert('JSONデータを読み込みました。');}catch(err){alert('JSON形式を確認してください。');}finally{e.target.value='';}};
+load();$('deleteClient').disabled=true;
+</script></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜納品・継続フォロー管理</title>
+<style>
+:root{--navy:#18324b;--blue:#28658a;--line:#d5dee6;--bg:#f3f6f8;--muted:#647586;--red:#a94343}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#243342;font-family:system-ui,"Yu Gothic",Meiryo,sans-serif;line-height:1.5}
+header{background:var(--navy);color:white;padding:20px max(16px,calc((100% - 1180px)/2))}header h1{margin:0;font-size:21px}header p{margin:3px 0 0;color:#d9e5ed;font-size:13px}
+main{max-width:1180px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:390px 1fr;gap:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:16px;box-shadow:0 3px 12px #20304009}
+h2{font-size:16px;color:var(--navy);margin:0 0 13px;padding-bottom:8px;border-bottom:2px solid #eef3f6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:4px}.wide{grid-column:1/-1}
+label{font-size:12px;font-weight:650;color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid #cbd5de;border-radius:7px;padding:9px;font:inherit;font-size:13px;background:white}textarea{min-height:62px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}button{border:0;border-radius:7px;padding:8px 11px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary{background:#e8eef3;color:var(--navy)}button.danger{background:var(--red)}button.small{font-size:12px;padding:6px 8px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}.stat{background:#eef4f8;padding:10px;border-radius:8px}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:170px}.toolbar select{width:auto;min-width:130px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e6ebef;vertical-align:top}th{color:var(--muted);background:#f8fafb}
+.tag{display:inline-block;padding:3px 7px;border-radius:12px;background:#eaf1f5;color:#31556c;font-size:11px}.tag.over{background:#fae9e7;color:#923b32}.tag.done{background:#e6f3eb;color:#28634c}
+.empty{padding:25px;text-align:center;color:#81909d}
+.notice{font-size:11px;color:var(--muted);background:#f6f8fa;padding:10px;border-radius:7px;margin-top:12px}
+#msg{font-size:12px;color:#28634c;min-height:18px;margin-top:8px}
+@media(max-width:850px){main{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}}
+@media print{header,.entry,.toolbar,.actions,.notice,#msg,.ops{display:none!important}body{background:white}main{display:block;margin:0;max-width:none}.panel{border:0;box-shadow:none}}
+</style></head><body>
+<header><h1>博多じんぱちFP事務所</h1><p>顧客へのレポート納品・継続フォロー管理｜第14段階</p></header>
+<main>
+<section class="panel entry">
+<h2 id="formTitle">納品・フォロー登録</h2>
+<div class="grid">
+<div class="field"><label for="customer">顧客名 *</label><input id="customer" placeholder="顧客名"></div>
+<div class="field"><label for="caseid">顧客番号・案件番号</label><input id="caseid" placeholder="任意"></div>
+<div class="field"><label for="report">納品物・レポート名 *</label><input id="report" placeholder="例：家計診断レポート"></div>
+<div class="field"><label for="channel">納品方法</label><select id="channel"><option>メール</option><option>顧客専用ページ</option><option>オンライン面談</option><option>郵送</option><option>手渡し</option><option>その他</option></select></div>
+<div class="field"><label for="deliveryDate">納品予定・実施日</label><input id="deliveryDate" type="date"></div>
+<div class="field"><label for="status">納品状況</label><select id="status"><option>準備中</option><option>送付待ち</option><option>納品済み</option><option>受領確認済み</option><option>差戻し・修正</option><option>取消</option></select></div>
+<div class="field"><label for="followDate">次回フォロー日</label><input id="followDate" type="date"></div>
+<div class="field"><label for="followStatus">フォロー状況</label><select id="followStatus"><option>未対応</option><option>連絡予定</option><option>連絡済み</option><option>回答待ち</option><option>完了</option><option>保留</option></select></div>
+<div class="field"><label for="method">フォロー方法</label><select id="method"><option>メール</option><option>電話</option><option>オンライン面談</option><option>対面</option><option>その他</option></select></div>
+<div class="field"><label for="staff">担当者</label><input id="staff" value="博多じんぱちFP事務所"></div>
+<div class="field wide"><label for="deliverNote">納品内容・送付記録</label><textarea id="deliverNote" placeholder="納品した資料、版数、送付先の確認方法など"></textarea></div>
+<div class="field wide"><label for="followNote">フォロー内容・顧客の反応</label><textarea id="followNote" placeholder="連絡内容、質問、反応、追加対応"></textarea></div>
+<div class="field wide"><label for="nextAction">次の対応・期限</label><textarea id="nextAction" placeholder="担当者、対応事項、期限"></textarea></div>
+</div>
+<div class="actions"><button id="add">登録する</button><button class="secondary" id="reset">入力クリア</button><button class="secondary" id="backup">JSONバックアップ</button><button class="secondary" id="restore">JSON読込</button><input type="file" id="file" accept="application/json" hidden></div>
+<div id="msg" aria-live="polite"></div>
+<div class="notice">このアプリは納品・フォローの記録管理用です。メール送信、顧客への自動通知、オンライン決済、電子署名、クラウド同期は行いません。個人情報・相談資料を保存する場合は、端末のアクセス制御やバックアップ管理を行ってください。</div>
+</section>
+<section class="panel">
+<h2>納品・フォロー一覧</h2>
+<div class="summary">
+<div class="stat"><b id="total">0</b><span>登録件数</span></div><div class="stat"><b id="pending">0</b><span>納品未完了</span></div><div class="stat"><b id="due">0</b><span>フォロー期限到来</span></div><div class="stat"><b id="complete">0</b><span>フォロー完了</span></div>
+</div>
+<div class="toolbar"><input id="search" placeholder="顧客名・レポート名・番号で検索"><select id="filter"><option value="">すべての状況</option><option>準備中</option><option>送付待ち</option><option>納品済み</option><option>受領確認済み</option><option>差戻し・修正</option><option>取消</option></select><button class="secondary" id="csv">CSV出力</button><button class="secondary" onclick="window.print()">一覧印刷</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>顧客・納品物</th><th>納品</th><th>フォロー</th><th>次回対応</th><th class="ops">操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script>
+const fields=['customer','caseid','report','channel','deliveryDate','status','followDate','followStatus','method','staff','deliverNote','followNote','nextAction'];
+let records=[],editing=null;const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+function formData(){return Object.fromEntries(fields.map(k=>[k,$(k).value]));}
+function say(t){$('msg').textContent=t;}
+function clearForm(){fields.forEach(k=>$(k).value='');$('channel').value='メール';$('status').value='準備中';$('followStatus').value='未対応';$('method').value='メール';$('staff').value='博多じんぱちFP事務所';editing=null;$('add').textContent='登録する';$('formTitle').textContent='納品・フォロー登録';}
+function save(){localStorage.setItem('jinpachi_delivery_follow_v1',JSON.stringify(records));}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ const filtered=records.filter(r=>(!f||r.status===f)&&[r.customer,r.caseid,r.report].join(' ').toLowerCase().includes(q));
+ const due=records.filter(r=>r.followDate&&r.followDate<=today()&&!['完了','保留'].includes(r.followStatus)).length;
+ $('total').textContent=records.length;$('pending').textContent=records.filter(r=>!['納品済み','受領確認済み','取消'].includes(r.status)).length;$('due').textContent=due;$('complete').textContent=records.filter(r=>r.followStatus==='完了').length;
+ $('rows').innerHTML=filtered.length?filtered.map(r=>{const i=records.indexOf(r),over=r.followDate&&r.followDate<=today()&&!['完了','保留'].includes(r.followStatus);return `<tr><td><b>${esc(r.customer)}</b><br>${esc(r.report)}<br><span class="tag">${esc(r.caseid||'番号なし')}</span></td><td>${esc(r.deliveryDate||'未設定')}<br><span class="tag ${r.status==='受領確認済み'?'done':''}">${esc(r.status)}</span><br><small>${esc(r.channel)}</small></td><td>${esc(r.followDate||'未設定')}<br><span class="tag ${r.followStatus==='完了'?'done':over?'over':''}">${esc(r.followStatus)}</span><br><small>${esc(r.method)}</small></td><td>${esc(r.nextAction||'—')}</td><td class="ops"><button class="small secondary" onclick="editRecord(${i})">編集</button> <button class="small danger" onclick="deleteRecord(${i})">削除</button></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">該当する記録はありません。</td></tr>';
+}
+window.editRecord=i=>{const r=records[i];fields.forEach(k=>$(k).value=r[k]||'');editing=i;$('add').textContent='変更を保存';$('formTitle').textContent='納品・フォロー編集';window.scrollTo({top:0,behavior:'smooth'});say('編集中です。')};
+window.deleteRecord=i=>{if(!confirm('この記録を削除しますか？'))return;records.splice(i,1);save();render();say('削除しました。')};
+$('add').onclick=()=>{const d=formData();if(!d.customer.trim()||!d.report.trim()){say('顧客名と納品物・レポート名は必須です。');return}if(editing===null){d.id=crypto.randomUUID?crypto.randomUUID():String(Date.now());d.createdAt=new Date().toISOString();records.unshift(d);say('登録しました。')}else{records[editing]={...records[editing],...d,updatedAt:new Date().toISOString()};say('変更を保存しました。')}save();clearForm();render()};
+$('reset').onclick=()=>{clearForm();say('入力欄をクリアしました。')};
+$('search').oninput=render;$('filter').onchange=render;
+$('backup').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.href=u;a.download='jinpachi_delivery_follow_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);say('JSONバックアップを作成しました。')};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.every(x=>x&&typeof x==='object'))throw Error();if(!confirm('現在の一覧を読み込んだデータで置き換えますか？'))return;records=d;save();render();say('バックアップを読み込みました。')}catch(err){say('JSONファイルを読み込めません。')}e.target.value=''};
+$('csv').onclick=()=>{const cols=['顧客名','顧客番号','納品物','納品方法','納品日','納品状況','フォロー日','フォロー状況','フォロー方法','担当者','納品記録','フォロー記録','次の対応'];const rows=[cols, ...records.map(r=>fields.map(k=>r[k]||''))];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='jinpachi_delivery_follow.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+try{records=JSON.parse(localStorage.getItem('jinpachi_delivery_follow_v1')||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+$('deliveryDate').value=today();render();clearForm();
+</script></body></html>
