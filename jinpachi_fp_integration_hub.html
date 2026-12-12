@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜業務統合・データ連携ハブ</title>
+<style>
+:root{--navy:#17324d;--blue:#246b9e;--bg:#f2f5f8;--line:#dce4eb;--muted:#647589;--green:#16845b;--red:#b33d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#203040;font-family:system-ui,"Yu Gothic",Meiryo,sans-serif}header{background:var(--navy);color:white;padding:22px max(16px,calc((100% - 1120px)/2))}h1{font-size:22px;margin:0}header p{font-size:13px;color:#dce8f1;margin:5px 0 0}main{max-width:1120px;margin:20px auto;padding:0 14px 40px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}nav button{background:#e1eaf1;color:#23445e}nav button.active{background:var(--blue);color:white}
+button,.file{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary,.file.secondary{background:#e2ebf2;color:#23445e}button.danger{background:#a63e3e}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:24px;font-weight:750;margin-top:4px}
+h2{font-size:17px;color:var(--navy);margin:20px 0 10px}h3{font-size:14px;margin:0 0 10px;color:var(--navy)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{padding:9px;border:1px solid var(--line);border-radius:7px;background:white;color:#203040;max-width:100%}input[type=file]{display:none}textarea{width:100%;min-height:90px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:8px;border-bottom:1px solid #e8edf1;text-align:left;vertical-align:top}th{background:#f7f9fb;color:var(--muted)}.scroll{overflow:auto}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f2f8;color:#275777;font-size:11px;margin:2px}.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted);font-size:12px;line-height:1.6}.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}.notice{padding:12px;background:#fff8e8;border:1px solid #efdfb8;border-radius:9px;font-size:12px;line-height:1.7;margin-top:12px}
+.actions button{padding:6px 9px;font-size:11px}#filelist{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{grid-template-columns:1fr}main{padding:0 9px 30px}}
+@media print{nav,.no-print,button{display:none!important}.panel{display:block!important}.card{break-inside:avoid}}
+</style></head><body>
+<header><h1>博多じんぱちFP事務所｜業務統合・データ連携ハブ</h1><p>各業務アプリのデータを集約し、顧客・相談・契約・請求・フォローを一元管理するための連携基盤</p></header>
+<main>
+<nav class="no-print">
+<button class="active" data-tab="home">全体状況</button><button data-tab="connect">データ連携</button><button data-tab="records">統合データ一覧</button><button data-tab="customers">顧客台帳</button><button data-tab="backup">バックアップ・設定</button>
+</nav>
+<section class="panel active" id="home">
+<div class="grid" id="summary"></div>
+<h2>連携状況</h2><div class="card" id="connectionStatus"></div>
+<h2>業務データの概要</h2><div class="card" id="overview"></div>
+<div class="notice">このハブは、各アプリのデータを取り込み・保管・一覧化する仕組みです。各アプリの保存先が別オリジンの場合は自動取得できません。JSON取込を利用してください。既存アプリのデータ形式を壊さないよう、取り込んだ元データは原本として保持します。</div>
+</section>
+<section class="panel" id="connect">
+<h2>アプリデータを取り込む</h2>
+<div class="card">
+<h3>1. データ区分を指定</h3>
+<div class="row"><select id="kind"><option value="顧客管理">顧客管理</option><option value="予約管理">予約・スケジュール</option><option value="相談受付">相談受付</option><option value="相談レポート">相談・診断レポート</option><option value="納品フォロー">納品・継続フォロー</option><option value="定期フォロー">定期顧客フォロー計画</option><option value="顧客満足度">顧客満足度・改善</option><option value="契約管理">契約・申込・同意</option><option value="請求入金">請求・入金</option><option value="経費台帳">経費・事業収支</option><option value="家計診断">家計診断</option><option value="ライフプラン">ライフプラン</option><option value="資産形成">資産形成診断</option><option value="保険診断">保険・保障診断</option><option value="年金診断">年金・社会保障診断</option><option value="事業主診断">個人事業主・経営者診断</option><option value="その他">その他</option></select><label class="file" for="jsonFiles">JSONファイルを選択</label><input id="jsonFiles" type="file" accept=".json,application/json" multiple><button id="importLocal" class="secondary">同一オリジンの保存データを読込</button></div>
+<div id="filelist"></div><p class="muted">複数ファイルをまとめて選択できます。ファイル名と選択した区分を記録し、元のJSON構造をそのまま保持します。</p>
+</div>
+<div class="card"><h3>2. 取込履歴</h3><div id="imports"></div></div>
+</section>
+<section class="panel" id="records">
+<h2>統合データ一覧</h2><div class="card"><div class="row"><select id="filterKind"><option value="">すべての区分</option></select><input id="search" placeholder="顧客名・項目・ファイル名などで検索"><button id="searchReset" class="secondary">解除</button></div><div class="scroll" style="margin-top:10px"><table><thead><tr><th>区分</th><th>識別情報</th><th>取込元</th><th>概要</th><th>操作</th></tr></thead><tbody id="recordRows"></tbody></table></div></div>
+</section>
+<section class="panel" id="customers">
+<h2>統合顧客台帳</h2><div class="card"><p class="muted">顧客管理データから氏名・連絡先等を抽出して表示します。元データの書換えは行いません。複数データの同一人物判定は自動確定せず、顧客番号・氏名等を確認してください。</p><div class="row"><input id="customerSearch" placeholder="氏名・顧客番号・電話番号で検索"><button id="customerClear" class="secondary">解除</button></div><div class="scroll" style="margin-top:10px"><table><thead><tr><th>顧客番号</th><th>氏名</th><th>連絡先</th><th>対応状況</th><th>取込元</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+</section>
+<section class="panel" id="backup">
+<h2>バックアップ・設定</h2><div class="card"><h3>統合データを保存</h3><div class="row"><button id="backup">全データをJSONバックアップ</button><button id="csvAll" class="secondary">取込一覧をCSV出力</button><button id="print" class="secondary">印刷／PDF</button></div><p class="muted">バックアップには取り込んだ原本JSON、区分、ファイル名、取込日時が含まれます。</p></div>
+<div class="card"><h3>バックアップから復元</h3><label class="file secondary" for="restoreFile">統合バックアップを選択</label><input id="restoreFile" type="file" accept=".json,application/json"><p class="muted">復元は現在の統合データを置き換えます。実行前に現在データをバックアップしてください。</p></div>
+<div class="card"><h3>データ管理</h3><p id="storageInfo" class="muted"></p><button id="clearAll" class="danger">このハブの保存データを全削除</button></div>
+<div class="notice"><b>個人情報・セキュリティ</b><br>データはこのブラウザのlocalStorageに保存されます。暗号化、ログイン、アクセス権限、サーバー同期、通信による送信は実装していません。共有PCや第三者が使う端末に顧客の個人情報を保存しないでください。実運用前に暗号化・認証・バックアップ・保管期間・削除手順を整備してください。</div>
+</section>
+</main>
+<script>
+'use strict';
+const STORE='jinpachi_fp_integration_hub_v1';
+const SOURCE_KEYS=[
+['顧客管理','jinpachi_customer_management_v1'],['予約管理','jinpachi_fp_booking_v1'],
+['顧客満足度','jinpachi_fp_customer_feedback_v1'],['契約管理','jinpachi_fp_contract_register_v1'],
+['請求入金','jinpachi_fp_invoice_payment_v1'],['経費台帳','jinpachi_fp_business_ledger_v1'],
+['定期フォロー','jinpachi_fp_follow_plans_v1'],['納品フォロー','jinpachi_delivery_follow_v1'],
+['相談受付','jinpachi_fp_inquiry_form_v1'],['相談レポート','jinpachi_fp_report_v1']
+];
+const $=id=>document.getElementById(id);let db=loadDB();
+function loadDB(){try{let x=JSON.parse(localStorage.getItem(STORE));return x&&Array.isArray(x.items)?x:{items:[]}}catch{return{items:[]}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function arrays(x,d=0){if(d>5||x==null)return[];if(Array.isArray(x))return x.filter(v=>v&&typeof v==='object');if(typeof x!=='object')return[];for(let v of Object.values(x))if(Array.isArray(v)&&v.some(z=>z&&typeof z==='object'))return v;for(let v of Object.values(x)){let a=arrays(v,d+1);if(a.length)return a}return[]}
+function pick(o,ks){for(let k of ks)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return''}
+function labelOf(o){return pick(o,['顧客名','氏名','名前','name','customerName','タイトル','件名','サービス','メニュー','請求番号','契約番号','id','番号'])||'(識別情報なし)'}
+function summaryOf(o){let parts=[];for(let k of ['状況','対応状況','ステータス','サービス','メニュー','金額','請求金額','日付','請求日','相談日','次回対応日'])if(o[k]!==undefined&&o[k]!==''&&typeof o[k]!=='object')parts.push(k+': '+o[k]);return parts.join(' / ')||Object.keys(o).slice(0,5).join('、')}
+function addItem(kind,name,data){db.items.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),kind,name,importedAt:new Date().toISOString(),data})}
+function switchTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='records')renderRecords();if(id==='customers')renderCustomers()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('jsonFiles').onchange=async e=>{let files=[...e.target.files],kind=$('kind').value;let ok=0;for(let f of files){try{let data=JSON.parse(await f.text());addItem(kind,f.name,data);ok++}catch{}}if(ok)save();$('filelist').textContent=`${ok}件を取り込みました。読込失敗 ${files.length-ok}件。`;e.target.value=''};
+$('importLocal').onclick=()=>{let count=0;for(let [kind,key] of SOURCE_KEYS){let raw=localStorage.getItem(key);if(raw===null)continue;try{addItem(kind,'localStorage:'+key,JSON.parse(raw));count++}catch{}}if(count)save();else alert('同一オリジンに読み込める既知の保存データはありませんでした。');$('filelist').textContent=`同一オリジンから ${count} 区分を取り込みました。`};
+$('filterKind').onchange=renderRecords;$('search').oninput=renderRecords;$('searchReset').onclick=()=>{$('filterKind').value='';$('search').value='';renderRecords()};
+function renderImports(){$('imports').innerHTML=db.items.length?'<div class="scroll"><table><thead><tr><th>区分</th><th>ファイル名／取込元</th><th>取込日時</th><th>件数目安</th><th>操作</th></tr></thead><tbody>'+db.items.slice().reverse().map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.name)}</td><td>${new Date(x.importedAt).toLocaleString('ja-JP')}</td><td>${arrays(x.data).length}レコード</td><td class="actions"><button class="danger" data-del="${esc(x.id)}">削除</button></td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">まだデータは取り込まれていません。</div>';$('imports').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('この取込データを削除しますか？')){db.items=db.items.filter(x=>x.id!==b.dataset.del);save()}})}
+function renderRecords(){let kinds=[...new Set(db.items.map(x=>x.kind))];$('filterKind').innerHTML='<option value="">すべての区分</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join('');let f=$('filterKind').value,q=$('search').value.toLowerCase(),rows=[];for(let src of db.items){if(f&&src.kind!==f)continue;let a=arrays(src.data);if(!a.length)a=[src.data];for(let o of a){let txt=JSON.stringify(o);if(q&&!(`${src.kind} ${src.name} ${labelOf(o)} ${summaryOf(o)} ${txt}`).toLowerCase().includes(q))continue;rows.push({src,o})}}$('recordRows').innerHTML=rows.length?rows.slice(0,500).map(({src,o})=>`<tr><td>${esc(src.kind)}</td><td>${esc(labelOf(o))}</td><td>${esc(src.name)}</td><td>${esc(summaryOf(o))}</td><td><button class="secondary" data-view="${esc(src.id)}">原本</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">該当データなし</td></tr>';$('recordRows').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let x=db.items.find(z=>z.id===b.dataset.view);alert(JSON.stringify(x.data,null,2).slice(0,12000))})}
+function renderCustomers(){let list=[];for(let src of db.items.filter(x=>x.kind==='顧客管理'))for(let o of arrays(src.data)){list.push({src,o})}let q=$('customerSearch').value.toLowerCase();let rows=list.filter(({o,src})=>(JSON.stringify(o)+' '+src.name).toLowerCase().includes(q));$('customerRows').innerHTML=rows.length?rows.map(({o,src})=>`<tr><td>${esc(pick(o,['顧客番号','顧客ID','番号','id']))}</td><td>${esc(pick(o,['氏名','顧客名','名前','name']))}</td><td>${esc(pick(o,['電話番号','電話','メール','email','連絡先']))}</td><td>${esc(pick(o,['対応状況','状況','status']))}</td><td>${esc(src.name)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">顧客データがありません。顧客管理JSONを取り込んでください。</td></tr>'}
+$('customerSearch').oninput=renderCustomers;$('customerClear').onclick=()=>{$('customerSearch').value='';renderCustomers()};
+function renderHome(){let by={};db.items.forEach(x=>by[x.kind]=(by[x.kind]||0)+arrays(x.data).length);let total=Object.values(by).reduce((a,b)=>a+b,0);$('summary').innerHTML=[['取込ファイル・データセット',db.items.length+'件'],['区分数',Object.keys(by).length+'区分'],['抽出レコード数',total+'件']].map(x=>`<div class="card metric"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');let local=SOURCE_KEYS.map(([k,key])=>({k,yes:localStorage.getItem(key)!==null}));$('connectionStatus').innerHTML=local.map(x=>`<span class="pill">${esc(x.k)}：<b class="${x.yes?'good':'muted'}">${x.yes?'保存データ検出':'未検出'}</b></span>`).join('')+'<p class="muted">検出はこのHTMLと同じオリジンの保存領域に限ります。未検出でも、JSONファイル取込で連携できます。</p>';$('overview').innerHTML=Object.keys(by).length?'<div class="scroll"><table><thead><tr><th>データ区分</th><th>セット数</th><th>抽出レコード数</th></tr></thead><tbody>'+Object.entries(by).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${db.items.filter(x=>x.kind===k).length}</td><td>${v}</td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">データ未登録。まず「データ連携」から各アプリのJSONを取り込んでください。</div>'}
+function renderAll(){renderHome();renderImports();renderRecords();renderCustomers();$('storageInfo').textContent=`このハブに保存されているデータセット：${db.items.length}件。保存先キー：${STORE}`;}
+$('backup').onclick=()=>download('博多じんぱちFP_統合バックアップ.json',JSON.stringify({format:'jinpachi-fp-integration-v1',exportedAt:new Date().toISOString(),items:db.items},null,2),'application/json');
+$('csvAll').onclick=()=>{let rows=[['区分','ファイル名','取込日時','レコード数','識別情報','概要']];for(let s of db.items){let a=arrays(s.data);if(!a.length)a=[s.data];for(let o of a)rows.push([s.kind,s.name,s.importedAt,arrays(s.data).length,labelOf(o),summaryOf(o)])}download('博多じんぱちFP_統合一覧.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+$('print').onclick=()=>window.print();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||x.format!=='jinpachi-fp-integration-v1'||!Array.isArray(x.items))throw Error();if(confirm('現在の統合データを置き換えて復元します。よろしいですか？')){db={items:x.items};save();alert('復元しました。')}}catch{alert('対応する統合バックアップではありません。')}e.target.value=''};
+$('clearAll').onclick=()=>{if(confirm('このハブに保存した全データを削除します。元アプリのデータは削除されません。実行しますか？')){db={items:[]};save()}};
+function download(name,text,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+renderAll();
+</script></body></html>

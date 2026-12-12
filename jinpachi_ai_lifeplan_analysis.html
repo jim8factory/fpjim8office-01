@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>博多じんぱちFP事務所｜AIライフプラン分析</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#1b2938;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#173451;color:#fff;padding:22px max(18px,calc((100% - 1120px)/2))}header h1{margin:0 0 5px;font-size:1.4rem}header p{margin:0;color:#d8e5ef}.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.panel{background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:18px;margin:14px 0}h2{font-size:1.08rem;color:#173451;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field label{display:block;font-size:.86rem;font-weight:650;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}button{border:0;border-radius:7px;padding:10px 14px;background:#1e5b83;color:white;font:inherit;cursor:pointer}button.secondary{background:#e8eef4;color:#173451}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.stat{background:#f0f5f9;border-radius:9px;padding:12px}.stat small{display:block;color:#53677b}.stat strong{font-size:1.2rem;display:block;margin-top:4px}.notice{background:#fff8e8;border-left:4px solid #d99a26;padding:12px;border-radius:6px;font-size:.9rem}.muted{color:#617286;font-size:.88rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:right;padding:8px;border-bottom:1px solid #e3e9ef;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:#526477}canvas{width:100%;height:270px;border:1px solid #e3e9ef;border-radius:8px}.result{white-space:pre-wrap;line-height:1.7;background:#f7f9fb;border-radius:8px;padding:13px}.good{color:#16704a}.bad{color:#a33}@media print{header{background:white;color:black;padding:10px}.wrap{max-width:none}.panel{break-inside:avoid}button,.actions{display:none}body{background:white}}
+</style></head><body>
+<header><h1>博多じんぱちFP事務所｜AIライフプラン分析</h1><p>将来収支・資産残高・イベント支出を年齢別に試算する相談支援ツール</p></header>
+<main class="wrap">
+<section class="panel"><h2>1. 基本条件・収入</h2><div class="grid">
+<div class="field"><label>現在年齢</label><input id="age" type="number" min="18" max="100" value="40"></div>
+<div class="field"><label>試算終了年齢</label><input id="endAge" type="number" min="19" max="110" value="95"></div>
+<div class="field"><label>退職予定年齢</label><input id="retireAge" type="number" min="18" max="100" value="65"></div>
+<div class="field"><label>現在の年間手取り収入</label><input id="income" type="number" min="0" value="4800000"></div>
+<div class="field"><label>退職後の年間手取り収入</label><input id="postIncome" type="number" min="0" value="0"></div>
+<div class="field"><label>年金見込額（年額・手取り概算）</label><input id="pension" type="number" min="0" value="1800000"></div>
+<div class="field"><label>年金受給開始年齢</label><input id="pensionAge" type="number" min="60" max="75" value="65"></div>
+<div class="field"><label>年間収入上昇率（%）</label><input id="incomeGrowth" type="number" step=".1" value="0"></div>
+</div></section>
+<section class="panel"><h2>2. 支出・資産・負債</h2><div class="grid">
+<div class="field"><label>現在の年間生活費</label><input id="expense" type="number" min="0" value="3600000"></div>
+<div class="field"><label>年間生活費上昇率（%）</label><input id="expenseGrowth" type="number" step=".1" value="1"></div>
+<div class="field"><label>現在の金融資産</label><input id="assets" type="number" min="0" value="3000000"></div>
+<div class="field"><label>現在の負債残高</label><input id="liabilities" type="number" min="0" value="1000000"></div>
+<div class="field"><label>負債の年間返済額</label><input id="repayment" type="number" min="0" value="600000"></div>
+<div class="field"><label>退職金（受取予定額）</label><input id="retirementPay" type="number" min="0" value="10000000"></div>
+<div class="field"><label>金融資産の想定運用利回り（%）</label><input id="returnRate" type="number" step=".1" value="1"></div>
+<div class="field"><label>年間臨時支出（毎年）</label><input id="annualExtra" type="number" min="0" value="0"></div>
+</div><p class="muted">収入・支出は現在価値を起点とする簡易モデルです。負債返済は入力した年間額を、負債残高を上限として差し引きます。</p></section>
+<section class="panel"><h2>3. 将来イベント（任意）</h2><div class="grid">
+<div class="field"><label>イベント年齢</label><input id="eventAge" type="number" min="18" max="110" value="50"></div>
+<div class="field"><label>イベント内容</label><input id="eventName" value="住宅修繕"></div>
+<div class="field"><label>イベント費用（円）</label><input id="eventCost" type="number" min="0" value="1500000"></div>
+</div><div class="actions"><button onclick="addEvent()">イベントを追加</button><button class="secondary" onclick="clearEvents()">イベント全削除</button></div><div id="eventList"></div></section>
+<section class="panel"><h2>4. 試算・結果</h2><div class="actions"><button onclick="calculate()">ライフプランを試算</button><button class="secondary" onclick="saveData()">保存</button><button class="secondary" onclick="loadData()">読込</button><button class="secondary" onclick="resetAll()">初期化</button></div><div id="stats" class="stats" style="margin-top:14px"></div><div id="summary" class="result" style="margin-top:13px">条件を入力して試算してください。</div><h3>年齢別金融資産残高</h3><canvas id="chart" width="1000" height="300"></canvas><div class="scroll" style="margin-top:12px"><table id="projection"><thead><tr><th>年齢</th><th>収入</th><th>支出</th><th>返済</th><th>臨時支出</th><th>年間収支</th><th>期末資産</th><th>負債残高</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel"><h2>5. 出力・注意事項</h2><div class="actions"><button onclick="exportCSV()">年齢別CSV</button><button class="secondary" onclick="exportJSON()">JSONバックアップ</button><button class="secondary" onclick="document.getElementById('jsonFile').click()">JSON読込</button><button class="secondary" onclick="window.print()">印刷・PDF</button><input id="jsonFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)"></div><div class="notice" style="margin-top:12px">この試算は入力値に基づく概算であり、将来の収入・年金・運用成果を保証しません。税・社会保険料、年金制度の詳細、住宅ローン金利・残高推移、教育費の年度差、インフレの実際、介護・医療費、配偶者・家族の収支、相続等は簡略化または未反映です。年金見込額は「ねんきん定期便」「ねんきんネット」等で確認し、重要な判断には個別条件を確認してください。</div></section>
+</main>
+<script>
+const fieldIds=['age','endAge','retireAge','income','postIncome','pension','pensionAge','incomeGrowth','expense','expenseGrowth','assets','liabilities','repayment','retirementPay','returnRate','annualExtra'];
+let events=[],rows=[];
+const $=id=>document.getElementById(id), n=id=>Number($(id).value)||0, yen=x=>Math.round(x).toLocaleString('ja-JP')+'円';
+function addEvent(){let age=n('eventAge'),cost=n('eventCost'),name=$('eventName').value.trim();if(!name||cost<=0||age<n('age')||age>n('endAge')){alert('イベント名・費用・年齢を確認してください。');return;}events.push({id:Date.now()+Math.random(),age,name,cost});renderEvents();}
+function clearEvents(){events=[];renderEvents();}
+function renderEvents(){$('eventList').innerHTML=events.length?'<div class="scroll"><table><thead><tr><th>年齢</th><th>内容</th><th>費用</th><th></th></tr></thead><tbody>'+events.map(e=>`<tr><td>${e.age}歳</td><td>${esc(e.name)}</td><td>${yen(e.cost)}</td><td><button class="secondary" onclick="removeEvent(${e.id})">削除</button></td></tr>`).join('')+'</tbody></table></div>':'<p class="muted">イベントは未登録です。</p>';}
+function removeEvent(id){events=events.filter(e=>e.id!==id);renderEvents();}
+function calculate(){
+ const age=n('age'),end=n('endAge'),ret=n('retireAge'),pa=n('pensionAge');
+ if(age<18||end<=age||end>110||ret<age||ret>end||pa<60||pa>75){alert('年齢条件を確認してください。終了年齢は現在年齢より上、退職年齢は現在年齢から終了年齢の範囲にしてください。');return;}
+ const rate=n('returnRate')/100,ig=n('incomeGrowth')/100,eg=n('expenseGrowth')/100;
+ let assets=n('assets'),debt=n('liabilities'),totalGap=0,minAsset=assets,firstShort=null;
+ rows=[];
+ for(let a=age;a<=end;a++){
+  let years=a-age,earned=a<ret?n('income')*Math.pow(1+ig,years):n('postIncome')*Math.pow(1+ig,years);
+  let pension=a>=pa?n('pension')*Math.pow(1+eg,years):0;
+  let inc=earned+pension,exp=n('expense')*Math.pow(1+eg,years);
+  let repay=Math.min(debt,n('repayment')),extra=n('annualExtra'),eventCost=events.filter(e=>e.age===a).reduce((s,e)=>s+e.cost,0)+(a===ret?n('retirementPay')*-1:0);
+  let cash=inc-exp-repay-extra-eventCost;
+  let opening=assets;assets=Math.max(0,assets*(1+rate)+cash);
+  if(cash<0)totalGap+=-cash;if(assets<minAsset)minAsset=assets;
+  if(assets<=0&&firstShort===null&&cash<0)firstShort=a;
+  debt=Math.max(0,debt-repay);
+  rows.push({age:a,income:inc,expense:exp,repay,extra:extra+eventCost,net:cash,assets,debt});
+ }
+ const last=rows[rows.length-1],negative=rows.filter(r=>r.net<0).length;
+ const metrics=[['試算終了時の金融資産',yen(last.assets)],['試算終了時の負債',yen(last.debt)],['年間収支が赤字の年数',negative+'年'],['最も少ない期末資産',yen(minAsset)],['退職金',yen(n('retirementPay'))],['登録イベント',events.length+'件']];
+ $('stats').innerHTML=metrics.map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
+ let msg=[];msg.push(`試算期間：${age}歳から${end}歳まで`);msg.push(`退職予定：${ret}歳／年金開始：${pa}歳`);msg.push(last.assets>0?`試算上、終了時点で金融資産は${yen(last.assets)}残ります。`:`試算上、金融資産は終了時点で枯渇しています。`);if(firstShort!==null)msg.push(`資産が0円となる年齢が発生：${firstShort}歳。入力条件・臨時支出・収支の前提を再確認してください。`);msg.push(`年間収支が赤字となる年は${negative}年です。資産残高は年初資産に想定利回りを反映し、その年の収支を加算した概算です。`);msg.push('退職金は退職年齢の年に受取額を加算しています。');
+ $('summary').textContent=msg.join('\\n\\n');renderTable();drawChart();return rows;
+}
+function renderTable(){$('projection').querySelector('tbody').innerHTML=rows.map(r=>`<tr><td>${r.age}歳</td><td>${yen(r.income)}</td><td>${yen(r.expense)}</td><td>${yen(r.repay)}</td><td>${yen(r.extra)}</td><td class="${r.net<0?'bad':'good'}">${yen(r.net)}</td><td>${yen(r.assets)}</td><td>${yen(r.debt)}</td></tr>`).join('');}
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);if(!rows.length)return;let max=Math.max(1,...rows.map(r=>r.assets)),min=0,left=65,right=20,top=18,bottom=38;ctx.strokeStyle='#d7e0e8';ctx.lineWidth=1;for(let i=0;i<=4;i++){let y=top+(h-top-bottom)*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillStyle='#526477';ctx.font='12px sans-serif';ctx.fillText(yen(max*(1-i/4)),4,y+4);}ctx.strokeStyle='#246b95';ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{let x=left+(w-left-right)*(rows.length===1?0:i/(rows.length-1)),y=top+(h-top-bottom)*(1-r.assets/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#526477';ctx.fillText(rows[0].age+'歳',left,h-10);ctx.fillText(rows[rows.length-1].age+'歳',w-right-35,h-10);}
+function snapshot(){return {values:Object.fromEntries(fieldIds.map(id=>[id,$(id).value])),events};}
+function saveData(){localStorage.setItem('jinpachi_ai_lifeplan',JSON.stringify(snapshot()));alert('このブラウザに保存しました。');}
+function loadData(){try{let d=JSON.parse(localStorage.getItem('jinpachi_ai_lifeplan'));if(!d)throw 0;applyData(d);alert('読込が完了しました。');}catch(e){alert('保存データがありません、または形式が不正です。');}}
+function applyData(d){fieldIds.forEach(id=>{if(d.values&&d.values[id]!==undefined)$(id).value=d.values[id]});events=Array.isArray(d.events)?d.events:[];renderEvents();calculate();}
+function exportJSON(){download('jinpachi_ai_lifeplan.json',JSON.stringify(snapshot(),null,2),'application/json');}
+function importJSON(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{applyData(JSON.parse(r.result));}catch(x){alert('JSON形式を確認してください。');}};r.readAsText(f);e.target.value='';}
+function exportCSV(){if(!rows.length)calculate();let data=[['年齢','収入','支出','返済','臨時支出等','年間収支','期末金融資産','負債残高'],...rows.map(r=>[r.age,r.income,r.expense,r.repay,r.extra,r.net,r.assets,r.debt])];download('jinpachi_lifeplan_projection.csv','\\ufeff'+data.map(r=>r.join(',')).join('\\r\\n'),'text/csv;charset=utf-8');}
+function download(name,data,type){let b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+function resetAll(){if(!confirm('入力とイベントを初期状態に戻しますか？'))return;localStorage.removeItem('jinpachi_ai_lifeplan');location.reload();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+renderEvents();calculate();
+</script></body></html>
