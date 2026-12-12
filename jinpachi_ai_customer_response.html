@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜AI顧客対応・相談履歴分析</title>
+<style>
+:root{--navy:#17324d;--blue:#2463a6;--bg:#f3f6fa;--line:#d9e1ea;--ink:#1d2935;--muted:#647386;--green:#16845b;--red:#b83c3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.55}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1180px)/2))}header h1{font-size:1.35rem;margin:0 0 5px}header p{margin:0;color:#d8e5f2;font-size:.9rem}
+main{max-width:1180px;margin:22px auto;padding:0 16px 50px}.notice{background:#fff8e8;border:1px solid #f0d79b;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:.9rem}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button,.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:9px 13px;font:inherit;cursor:pointer}button.secondary{background:#e8eef5;color:var(--navy)}button.danger{background:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;margin:14px 0;box-shadow:0 2px 8px #19324d0a}.panel h2{font-size:1.08rem;margin:0 0 13px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:.85rem;color:#425267;font-weight:650}
+input,select,textarea{width:100%;border:1px solid #cbd5df;border-radius:7px;padding:9px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f5f8fc;border:1px solid var(--line);border-radius:9px;padding:12px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:1.3rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f2f6fa;color:#34475c;white-space:nowrap}.tablewrap{overflow:auto}
+.tag{display:inline-block;padding:2px 7px;border-radius:20px;background:#eaf1f8;font-size:.78rem}.muted{color:var(--muted);font-size:.86rem}.hidden{display:none}.result{white-space:pre-wrap;background:#f6f8fb;padding:12px;border-radius:8px;min-height:55px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px}
+@media(max-width:600px){header{padding:18px}main{padding:0 10px 35px}.panel{padding:13px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header><h1>博多じんぱちFP事務所｜AI顧客対応・相談履歴分析システム</h1><p>第35段階：相談記録の整理、対応品質の確認、次の対応を支援</p></header>
+<main>
+<div class="notice"><b>利用上の注意：</b>この版はブラウザ内で動く記録・分析支援ツールです。AI API、メール送信、クラウド同期は未接続です。実顧客の個人情報を入力する前に、端末の共有状況・保存先・アクセス制御を確認してください。</div>
+<nav>
+<button data-tab="entry">相談を記録</button><button class="secondary" data-tab="list">相談履歴一覧</button><button class="secondary" data-tab="analysis">対応分析</button><button class="secondary" data-tab="reply">対応文案</button><button class="secondary" data-tab="backup">データ管理</button>
+</nav>
+<section id="entry" class="view">
+<div class="panel"><h2>相談記録の登録・編集</h2>
+<input type="hidden" id="editId">
+<div class="grid">
+<div class="field"><label for="customer">顧客名・顧客番号</label><input id="customer" placeholder="例：顧客001／山田様"></div>
+<div class="field"><label for="date">相談日</label><input id="date" type="date"></div>
+<div class="field"><label for="channel">相談方法</label><select id="channel"><option>オンライン</option><option>電話</option><option>メール</option><option>対面</option><option>その他</option></select></div>
+<div class="field"><label for="category">相談分野</label><select id="category"><option>家計・収支</option><option>ライフプラン</option><option>資産形成</option><option>保険・保障</option><option>年金・社会保障</option><option>住宅・住宅ローン</option><option>教育資金</option><option>相続・贈与</option><option>個人事業・経営</option><option>その他</option></select></div>
+<div class="field"><label for="status">対応状況</label><select id="status"><option>受付</option><option>相談中</option><option>回答待ち</option><option>継続フォロー</option><option>完了</option><option>保留</option></select></div>
+<div class="field"><label for="priority">優先度</label><select id="priority"><option>通常</option><option>高</option><option>緊急</option></select></div>
+<div class="field"><label for="nextDate">次回対応日</label><input id="nextDate" type="date"></div>
+<div class="field"><label for="staff">担当者</label><input id="staff" placeholder="例：担当FP"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="request">顧客の相談内容・要望</label><textarea id="request" placeholder="顧客の発言・希望を事実ベースで記録"></textarea></div>
+<div class="field"><label for="facts">確認できた事実・資料</label><textarea id="facts" placeholder="確認日、資料名、数値、出典など"></textarea></div>
+<div class="field"><label for="response">説明・対応内容</label><textarea id="response" placeholder="説明した内容、提示した選択肢、顧客の反応"></textarea></div>
+<div class="field"><label for="unresolved">未確認事項・リスク・専門家確認</label><textarea id="unresolved" placeholder="未確認事項、法令・税務等の専門家確認が必要な点"></textarea></div>
+<div class="field"><label for="action">次の行動・約束事項</label><textarea id="action" placeholder="誰が、何を、いつまでに行うか"></textarea></div>
+<div class="field"><label for="memo">内部メモ</label><textarea id="memo"></textarea></div>
+</div>
+<div class="actions"><button id="save">記録を保存</button><button class="secondary" id="clear">入力をクリア</button></div><p class="muted">記録はこのブラウザのローカル保存領域に保存されます。</p>
+</div></section>
+<section id="list" class="view hidden">
+<div class="panel"><h2>相談履歴一覧</h2><div class="grid"><div class="field"><label for="search">キーワード検索</label><input id="search" placeholder="顧客名・相談内容・対応内容など"></div><div class="field"><label for="filterStatus">対応状況</label><select id="filterStatus"><option value="">すべて</option><option>受付</option><option>相談中</option><option>回答待ち</option><option>継続フォロー</option><option>完了</option><option>保留</option></select></div><div class="field"><label for="filterCategory">相談分野</label><select id="filterCategory"><option value="">すべて</option><option>家計・収支</option><option>ライフプラン</option><option>資産形成</option><option>保険・保障</option><option>年金・社会保障</option><option>住宅・住宅ローン</option><option>教育資金</option><option>相続・贈与</option><option>個人事業・経営</option><option>その他</option></select></div></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>相談日</th><th>顧客</th><th>分野</th><th>状況</th><th>次回対応</th><th>操作</th></tr></thead><tbody id="records"></tbody></table></div><p class="muted" id="listCount"></p></div>
+</section>
+<section id="analysis" class="view hidden">
+<div class="panel"><h2>相談対応の分析</h2><div class="stats" id="stats"></div><h3>分野別件数</h3><div id="byCategory" class="result"></div><h3>対応状況別件数</h3><div id="byStatus" class="result"></div><h3>対応期限の確認</h3><div id="dueList" class="result"></div><p class="muted">件数は登録記録の単純集計です。顧客満足度や対応品質を自動判定するものではありません。</p></div>
+</section>
+<section id="reply" class="view hidden">
+<div class="panel"><h2>顧客向け対応文案の作成補助</h2><div class="grid">
+<div class="field"><label for="replyCustomer">宛名</label><input id="replyCustomer" placeholder="山田様"></div>
+<div class="field"><label for="replyType">文案の種類</label><select id="replyType"><option value="received">相談受付・受領連絡</option><option value="need">追加資料・確認事項の依頼</option><option value="follow">相談後のフォロー</option><option value="delay">回答に時間が必要な場合</option><option value="complete">対応完了の連絡</option></select></div>
+<div class="field"><label for="replySubject">相談テーマ</label><input id="replySubject" placeholder="例：家計の見直し"></div>
+<div class="field"><label for="replyDetail">伝える内容・期限</label><textarea id="replyDetail" placeholder="確認した内容、依頼事項、回答予定日など"></textarea></div>
+</div><div class="actions"><button id="makeReply">文案を作成</button><button class="secondary" id="copyReply">文案をコピー</button></div><div id="replyOutput" class="result" style="margin-top:12px">ここに文案を表示します。</div><p class="muted">送信前に事実・氏名・日付・添付資料・業務範囲を必ず確認してください。自動送信は行いません。</p></div>
+</section>
+<section id="backup" class="view hidden">
+<div class="panel"><h2>データ管理</h2><div class="stats" id="backupStats"></div><div class="actions"><button id="exportJson">JSONバックアップ</button><button id="exportCsv" class="secondary">相談履歴CSV</button><button id="importBtn" class="secondary">JSONを読み込む</button><input id="importFile" type="file" accept=".json,application/json" hidden><button id="print" class="secondary">印刷・PDF</button><button id="deleteAll" class="danger">全記録を削除</button></div><p class="muted">JSON読込は現在の記録に追加します。重複IDは読み込み時に新しいIDへ変更します。バックアップは定期的に別媒体へ保管してください。</p></div>
+</section>
+<footer>博多じんぱちFP事務所｜顧客対応・相談履歴管理（ローカル版）</footer>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='jinpachi_ai_customer_response_v1';
+const $=id=>document.getElementById(id);
+let data=[];
+try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');data=Array.isArray(x)?x:[]}catch(e){data=[]}
+const fields=['customer','date','channel','category','status','priority','nextDate','staff','request','facts','response','unresolved','action','memo'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const saveStore=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const today=()=>new Date().toISOString().slice(0,10);
+$('date').value=today();
+function clearForm(){fields.forEach(k=>$(k).value='');$('editId').value='';$('date').value=today();$('save').textContent='記録を保存'}
+function getForm(){const o={};fields.forEach(k=>o[k]=$(k).value.trim());return o}
+function renderList(){
+ const q=$('search').value.toLowerCase(),st=$('filterStatus').value,cat=$('filterCategory').value;
+ const rows=data.filter(r=>(!st||r.status===st)&&(!cat||r.category===cat)&&(!q||fields.some(k=>String(r[k]||'').toLowerCase().includes(q)))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('records').innerHTML=rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.customer)}</td><td>${esc(r.category)}</td><td><span class="tag">${esc(r.status)}</span></td><td>${esc(r.nextDate||'—')}</td><td><button class="secondary" data-edit="${esc(r.id)}">編集</button> <button class="danger" data-del="${esc(r.id)}">削除</button></td></tr>`).join('')||'<tr><td colspan="6">該当する記録はありません。</td></tr>';
+ $('listCount').textContent=`表示 ${rows.length} 件／全 ${data.length} 件`;
+}
+function renderAnalysis(){
+ const count=data.length,open=data.filter(r=>!['完了'].includes(r.status)).length,urgent=data.filter(r=>r.priority==='緊急'||r.priority==='高').length,due=data.filter(r=>r.nextDate&&r.nextDate<=today()&&r.status!=='完了').length;
+ $('stats').innerHTML=[['相談記録',count+'件'],['未完了',open+'件'],['優先対応',urgent+'件'],['期限到来・超過',due+'件']].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
+ const countBy=k=>{const m={};data.forEach(r=>{const v=r[k]||'未設定';m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k}：${v}件`).join('\\n')||'記録なし'};
+ $('byCategory').textContent=countBy('category');$('byStatus').textContent=countBy('status');
+ const dueRows=data.filter(r=>r.nextDate&&r.nextDate<=today()&&r.status!=='完了').sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+ $('dueList').textContent=dueRows.map(r=>`${r.nextDate}｜${r.customer||'顧客未設定'}｜${r.status}｜${r.action||'次の行動未記入'}`).join('\\n')||'期限到来・超過の未完了案件はありません。';
+ $('backupStats').innerHTML=[['保存記録',count+'件'],['未完了案件',open+'件'],['最終更新',data.length?new Date().toLocaleString('ja-JP'):'—']].map(x=>`<div class="stat"><small>${x[0]}</small><strong style="font-size:1rem">${x[1]}</strong></div>`).join('');
+}
+function render(){renderList();renderAnalysis()}
+$('save').addEventListener('click',()=>{
+ const o=getForm();if(!o.customer||!o.date||!o.request){alert('顧客名・相談日・相談内容は入力してください。');return}
+ const id=$('editId').value;
+ if(id){const i=data.findIndex(r=>r.id===id);if(i>=0)data[i]={...data[i],...o,updatedAt:new Date().toISOString()}}
+ else data.push({...o,id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),createdAt:new Date().toISOString()});
+ saveStore();clearForm();render();alert('相談記録を保存しました。');
+});
+$('clear').addEventListener('click',clearForm);
+$('records').addEventListener('click',e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.del;
+ if(edit){const r=data.find(x=>x.id===edit);if(!r)return;fields.forEach(k=>$(k).value=r[k]||'');$('editId').value=r.id;$('save').textContent='変更を保存';document.querySelector('[data-tab="entry"]').click()}
+ if(del&&confirm('この相談記録を削除しますか？')){data=data.filter(x=>x.id!==del);saveStore();render()}
+});
+['search','filterStatus','filterCategory'].forEach(id=>$(id).addEventListener('input',renderList));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('secondary',x!==b));render()}));
+$('makeReply').addEventListener('click',()=>{
+ const name=$('replyCustomer').value.trim()||'お客様',topic=$('replySubject').value.trim()||'ご相談',detail=$('replyDetail').value.trim();
+ const templates={
+ received:`${name}\n\nこのたびは、${topic}についてご相談いただき、ありがとうございます。\nご相談内容を受け付けました。内容を確認のうえ、必要な確認事項があれば改めてご連絡いたします。\n\nどうぞよろしくお願いいたします。\n博多じんぱちFP事務所`,
+ need:`${name}\n\n${topic}について、正確な確認・検討のため、追加で確認させていただきたい事項がございます。\n\n${detail||'確認事項をここに記載してください。'}\n\nお手数をおかけしますが、ご確認をお願いいたします。\n博多じんぱちFP事務所`,
+ follow:`${name}\n\n先日は${topic}についてお時間をいただき、ありがとうございました。\nその後の状況や、ご不明な点がないか確認のためご連絡いたしました。\n\n${detail}\n\n引き続き、どうぞよろしくお願いいたします。\n博多じんぱちFP事務所`,
+ delay:`${name}\n\n${topic}について、現在、確認・整理を進めております。\n正確なご案内のため、回答まで少しお時間をいただきます。\n\n${detail||'回答予定日・追加説明をここに記載してください。'}\n\nお待たせして恐縮ですが、何卒よろしくお願いいたします。\n博多じんぱちFP事務所`,
+ complete:`${name}\n\n${topic}について、今回予定していた対応が完了しましたのでご連絡いたします。\n\n${detail}\n\nご不明な点や追加のご相談がございましたら、お知らせください。\n博多じんぱちFP事務所`
+ };
+ $('replyOutput').textContent=templates[$('replyType').value];
+});
+$('copyReply').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('replyOutput').textContent);alert('文案をコピーしました。')}catch(e){alert('コピーできませんでした。文案を選択してコピーしてください。')}});
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('exportJson').addEventListener('click',()=>download('jinpachi_customer_response_backup.json',JSON.stringify({app:'jinpachi-customer-response',version:1,exportedAt:new Date().toISOString(),records:data},null,2),'application/json'));
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+$('exportCsv').addEventListener('click',()=>{const head=fields.join(','),body=data.map(r=>fields.map(k=>csvCell(r[k])).join(',')).join('\r\n');download('jinpachi_consultation_history.csv','\uFEFF'+head+'\r\n'+body,'text/csv;charset=utf-8')});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.records;if(!Array.isArray(arr))throw Error('records配列がありません');let n=0;arr.forEach(r=>{if(!r||typeof r!=='object')return;const o={};fields.forEach(k=>o[k]=String(r[k]??''));o.id=data.some(x=>x.id===r.id)?(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()):(r.id||String(Date.now())+Math.random());o.createdAt=r.createdAt||new Date().toISOString();data.push(o);n++});saveStore();render();alert(`${n}件を追加しました。`)}catch(err){alert('読み込み失敗：'+err.message)}e.target.value=''});
+$('print').addEventListener('click',()=>window.print());
+$('deleteAll').addEventListener('click',()=>{if(confirm('全相談記録を削除します。この操作は元に戻せません。事前にバックアップしましたか？')&&confirm('本当に全記録を削除しますか？')){data=[];saveStore();render();clearForm()}});
+render();
+})();
+</script>
+</body></html>
