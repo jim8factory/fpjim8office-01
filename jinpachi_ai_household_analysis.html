@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜AI家計分析システム</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#182333;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:#173451;color:white;padding:22px max(18px,calc((100% - 1120px)/2))}header h1{margin:0 0 5px;font-size:1.45rem}header p{margin:0;color:#d7e5f1}.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.panel{background:white;border:1px solid #dce4ed;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #1734510a}h2{font-size:1.08rem;margin:0 0 14px;color:#173451}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field label{display:block;font-size:.86rem;font-weight:650;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}.field textarea{min-height:75px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:7px;padding:10px 14px;background:#1e5b83;color:white;font:inherit;cursor:pointer}button.secondary{background:#e8eef4;color:#173451}button.danger{background:#9b3434}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.stat{background:#f0f5f9;border-radius:9px;padding:13px}.stat small{display:block;color:#526477}.stat strong{font-size:1.25rem;display:block;margin-top:4px}.notice{background:#fff8e8;border-left:4px solid #d99a26;padding:12px;border-radius:6px;font-size:.9rem}.good{color:#16704a}.bad{color:#a33}.muted{color:#617286;font-size:.88rem}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;border-bottom:1px solid #e3e9ef;padding:9px 7px}th{color:#526477} .scroll{overflow-x:auto}.result{white-space:pre-wrap;line-height:1.7;background:#f7f9fb;padding:14px;border-radius:8px;min-height:70px}.bar{height:10px;background:#e6edf3;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:#317aa6}.tag{display:inline-block;background:#e7f0f6;color:#24516e;border-radius:20px;padding:3px 8px;font-size:.78rem}@media print{header{background:white;color:black;padding:10px}.wrap{max-width:none}.panel{box-shadow:none;break-inside:avoid}.actions,button{display:none}body{background:white}}
+</style>
+</head>
+<body>
+<header><h1>博多じんぱちFP事務所｜AI家計分析システム</h1><p>家計の現状把握・改善候補・実行計画を整理する相談支援ツール</p></header>
+<main class="wrap">
+<section class="panel"><h2>1. 家計データ入力（月額・円）</h2>
+<div class="grid">
+<div class="field"><label>世帯人数</label><input id="members" type="number" min="1" value="2"></div>
+<div class="field"><label>手取り収入（給与・事業等）</label><input id="income" type="number" min="0" value="350000"></div>
+<div class="field"><label>その他定期収入</label><input id="other" type="number" min="0" value="20000"></div>
+<div class="field"><label>住居費（家賃・ローン）</label><input id="housing" type="number" min="0" value="85000"></div>
+<div class="field"><label>食費</label><input id="food" type="number" min="0" value="55000"></div>
+<div class="field"><label>水道光熱費</label><input id="utilities" type="number" min="0" value="22000"></div>
+<div class="field"><label>通信費</label><input id="phone" type="number" min="0" value="14000"></div>
+<div class="field"><label>保険料</label><input id="insurance" type="number" min="0" value="18000"></div>
+<div class="field"><label>交通・自動車費</label><input id="transport" type="number" min="0" value="25000"></div>
+<div class="field"><label>教育・保育費</label><input id="education" type="number" min="0" value="10000"></div>
+<div class="field"><label>医療・健康費</label><input id="medical" type="number" min="0" value="8000"></div>
+<div class="field"><label>日用品・被服費</label><input id="daily" type="number" min="0" value="18000"></div>
+<div class="field"><label>娯楽・交際・外食</label><input id="leisure" type="number" min="0" value="25000"></div>
+<div class="field"><label>借入返済（元利合計）</label><input id="debt" type="number" min="0" value="20000"></div>
+<div class="field"><label>その他支出</label><input id="misc" type="number" min="0" value="12000"></div>
+<div class="field"><label>現在の預貯金残高</label><input id="savings" type="number" min="0" value="1200000"></div>
+<div class="field"><label>毎月の積立・貯蓄額（任意）</label><input id="savingPlan" type="number" min="0" value="20000"></div>
+<div class="field"><label>家計で優先したいこと</label><select id="priority"><option>毎月の赤字解消</option><option>生活防衛資金の確保</option><option>教育資金の準備</option><option>住宅・自動車ローン対策</option><option>老後資金の準備</option><option>支出の見直しと生活の質の両立</option></select></div>
+</div><div class="actions"><button onclick="analyze()">家計を分析する</button><button class="secondary" onclick="saveData()">入力内容を保存</button><button class="secondary" onclick="loadData()">保存データを読込</button><button class="secondary" onclick="resetData()">初期値に戻す</button></div>
+</section>
+<section class="panel"><h2>2. 分析結果</h2><div id="stats" class="stats"><p class="muted">「家計を分析する」を押してください。</p></div><div id="result" class="result" style="margin-top:14px">分析結果がここに表示されます。</div></section>
+<section class="panel"><h2>3. 支出構成</h2><div id="breakdown" class="muted">分析後に表示します。</div></section>
+<section class="panel"><h2>4. 改善アクション計画</h2>
+<div class="grid"><div class="field"><label>見直し候補</label><select id="actionCategory"><option value="phone">通信費</option><option value="insurance">保険料</option><option value="leisure">娯楽・交際・外食</option><option value="food">食費</option><option value="transport">交通・自動車費</option><option value="misc">その他支出</option></select></div><div class="field"><label>月額削減目標（円）</label><input id="target" type="number" min="0" value="3000"></div><div class="field"><label>実施期限</label><input id="deadline" type="date"></div><div class="field"><label>担当・実施者</label><input id="owner" placeholder="例：本人・家族"></div></div>
+<div class="field" style="margin-top:10px"><label>具体的な行動・確認事項</label><textarea id="actionNote" placeholder="例：契約内容を確認し、解約条件や保障の重複を確認してから比較する"></textarea></div>
+<div class="actions"><button onclick="addAction()">計画に追加</button><button class="secondary" onclick="exportCSV()">CSV出力</button><button class="secondary" onclick="exportJSON()">JSONバックアップ</button><button class="secondary" onclick="document.getElementById('jsonFile').click()">JSON読込</button><button class="secondary" onclick="window.print()">印刷・PDF</button><input id="jsonFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)"></div>
+<div id="actionsList" class="scroll" style="margin-top:12px"></div>
+</section>
+<section class="panel"><h2>5. 分析上の注意・確認事項</h2><div class="notice">このツールは入力値に基づく家計整理・改善候補の提示を行う簡易支援ツールです。税金、社会保険料、給付金、保険の適否、投資商品の推奨、債務整理の判断は自動確定しません。年払い・季節支出・賞与・不定期収入、家族構成や契約条件を確認し、必要に応じて専門家・公的窓口に確認してください。個人情報を含むデータはこのブラウザ内に保存されます。共有端末では保存せず、実顧客情報を扱う前に安全管理措置を整えてください。</div></section>
+</main>
+<script>
+const ids=['members','income','other','housing','food','utilities','phone','insurance','transport','education','medical','daily','leisure','debt','misc','savings','savingPlan','priority'];
+const labels={housing:'住居費',food:'食費',utilities:'水道光熱費',phone:'通信費',insurance:'保険料',transport:'交通・自動車費',education:'教育・保育費',medical:'医療・健康費',daily:'日用品・被服費',leisure:'娯楽・交際・外食',debt:'借入返済',misc:'その他支出'};
+let actions=[];
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+function analyze(){
+ const income=val('income')+val('other'), keys=Object.keys(labels), costs=Object.fromEntries(keys.map(k=>[k,val(k)])), total=Object.values(costs).reduce((a,b)=>a+b,0), balance=income-total, rate=income?balance/income*100:0, savings=val('savings'), reserve=total?savings/total:0;
+ const stats=[['月間収入',yen(income)],['月間支出',yen(total)],['収支差額',yen(balance)],['収支率',rate.toFixed(1)+'%'],['預貯金',yen(savings)],['生活費換算',reserve.toFixed(1)+'か月']];
+ document.getElementById('stats').innerHTML=stats.map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
+ let notes=[]; if(income===0)notes.push('収入が0円です。入力漏れがないか確認してください。'); else if(balance<0)notes.push(`毎月${yen(-balance)}の赤字です。まず固定費・返済条件・不定期支出を確認し、生活必需支出を一律に削らないようにします。`); else notes.push(`毎月の収支は${yen(balance)}の黒字です。黒字額のうち、無理なく継続できる額を先取り貯蓄候補として検討できます。`);
+ if(reserve<3)notes.push(`預貯金は現在の月間支出の約${reserve.toFixed(1)}か月分です。収入の安定性や扶養家族等を踏まえ、生活防衛資金の目標を個別に設定してください。`);
+ if(income&&costs.housing/income>.3)notes.push('住居費が月間収入の30%を超えています。管理費・更新料・固定資産税等も含めて負担を確認してください。');
+ if(income&&costs.insurance/income>.1)notes.push('保険料負担が月間収入の10%を超えています。保障内容・公的保障・重複・解約返戻金等を確認し、金額だけで解約を判断しないでください。');
+ if(income&&costs.debt/income>.2)notes.push('借入返済が月間収入の20%を超えています。金利・残高・返済期間・延滞の有無を確認してください。返済困難なら早めに専門窓口へ相談してください。');
+ notes.push('優先テーマ：'+document.getElementById('priority').value+'。年払い・臨時支出を月額換算していない場合、実際の年間収支は異なる可能性があります。');
+ document.getElementById('result').textContent=notes.map((n,i)=>(i+1)+'. '+n).join('\\n\\n');
+ document.getElementById('breakdown').innerHTML=keys.sort((a,b)=>costs[b]-costs[a]).map(k=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:10px"><b>${labels[k]}</b><span>${yen(costs[k])}（${total?(costs[k]/total*100).toFixed(1):'0.0'}%）</span></div><div class="bar"><span style="width:${total?costs[k]/total*100:0}%"></span></div></div>`).join('');
+ window.lastAnalysis={income,costs,total,balance,rate,savings,reserve,notes}; return window.lastAnalysis;
+}
+function saveData(){localStorage.setItem('jinpachi_ai_household',JSON.stringify({values:Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value])),actions}));alert('このブラウザに保存しました。');}
+function loadData(){let d;try{d=JSON.parse(localStorage.getItem('jinpachi_ai_household'));}catch(e){}if(!d){alert('保存データがありません。');return;}ids.forEach(id=>{if(d.values&&d.values[id]!==undefined)document.getElementById(id).value=d.values[id]});actions=Array.isArray(d.actions)?d.actions:[];renderActions();analyze();}
+function resetData(){if(!confirm('入力内容と計画を初期状態に戻しますか？'))return;localStorage.removeItem('jinpachi_ai_household');location.reload();}
+function addAction(){const category=document.getElementById('actionCategory').value,target=val('target');if(!target){alert('削減目標額を入力してください。');return;}actions.push({id:Date.now(),category:labels[category],target,deadline:document.getElementById('deadline').value,owner:document.getElementById('owner').value,note:document.getElementById('actionNote').value,status:'未着手'});renderActions();}
+function renderActions(){const el=document.getElementById('actionsList');if(!actions.length){el.innerHTML='<p class="muted">改善計画はまだありません。</p>';return;}el.innerHTML='<table><thead><tr><th>項目</th><th>目標削減額/月</th><th>期限</th><th>担当</th><th>状況</th><th>行動・確認事項</th><th></th></tr></thead><tbody>'+actions.map(a=>`<tr><td>${esc(a.category)}</td><td>${yen(a.target)}</td><td>${esc(a.deadline||'未設定')}</td><td>${esc(a.owner||'未設定')}</td><td><select onchange="setStatus(${a.id},this.value)">${['未着手','確認中','実行中','完了','保留'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(a.note||'')}</td><td><button class="danger" onclick="delAction(${a.id})">削除</button></td></tr>`).join('')+'</tbody></table>';}
+function setStatus(id,s){const a=actions.find(x=>x.id===id);if(a)a.status=s;}
+function delAction(id){actions=actions.filter(a=>a.id!==id);renderActions();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+function exportJSON(){download('jinpachi_household_backup.json',JSON.stringify({values:Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value])),actions},null,2),'application/json');}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);ids.forEach(id=>{if(d.values&&d.values[id]!==undefined)document.getElementById(id).value=d.values[id]});actions=Array.isArray(d.actions)?d.actions:[];renderActions();analyze();alert('読込が完了しました。');}catch(err){alert('JSON形式を確認してください。');}};r.readAsText(f);e.target.value='';}
+function exportCSV(){const a=analyze(),rows=[['区分','項目','金額'],['収入','手取り収入',val('income')],['収入','その他定期収入',val('other')],...Object.entries(a.costs).map(([k,v])=>['支出',labels[k],v]),['集計','月間支出合計',a.total],['集計','収支差額',a.balance],['資産','預貯金',a.savings],['集計','生活費換算月数',a.reserve.toFixed(1)]];download('jinpachi_household_analysis.csv','\\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\\r\\n'),'text/csv;charset=utf-8');}
+analyze();renderActions();
+</script></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜AI受付・顧客対応</title>
+<style>
+:root{--navy:#17324d;--blue:#246b9a;--bg:#f3f6f9;--line:#d8e0e8;--ink:#203040;--muted:#637487;--red:#b42318;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{background:var(--navy);color:white;padding:20px max(16px,calc((100% - 1200px)/2))}
+header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d9e7f2;font-size:13px}
+main{max-width:1200px;margin:20px auto;padding:0 14px 40px}.notice{background:#fff7e6;border:1px solid #f1d49a;padding:11px 14px;border-radius:9px;margin-bottom:16px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;color:var(--navy)}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.panel h2{font-size:17px;margin:0 0 12px;color:var(--navy)}.panel h3{font-size:14px;margin:15px 0 7px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5df;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:7px;padding:9px 13px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;margin:5px 4px 0 0}button.secondary{background:#e8eef4;color:var(--navy)}button.danger{background:#a83232}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.toolbar input,.toolbar select{max-width:220px}
+.list{max-height:540px;overflow:auto;border-top:1px solid var(--line)}.item{padding:11px 7px;border-bottom:1px solid var(--line);cursor:pointer}.item:hover,.item.active{background:#eef5fa}.item strong{display:block}.meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:20px;background:#e9eff5;padding:2px 8px;font-size:11px;margin:3px 4px 0 0}.pill.high{background:#fde8e7;color:var(--red)}.pill.done{background:#e3f4eb;color:var(--green)}
+.result{white-space:pre-wrap;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:11px;min-height:80px;font-size:13px}.muted{color:var(--muted);font-size:12px}.hidden{display:none}.footer{font-size:11px;color:var(--muted);margin-top:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所｜AI受付・顧客対応システム</h1><p>相談受付の整理・確認事項の抽出・一次返信案の作成・対応履歴管理</p></header>
+<main>
+<div class="notice"><b>個人情報の取扱い：</b>このアプリは入力内容を使用中のブラウザ内（localStorage）に保存します。サーバー送信・暗号化・ログイン機能はありません。実顧客の機微情報を扱う前に、安全な保管環境を整備してください。返信文は下書きであり、自動送信されません。</div>
+<section class="stats">
+<div class="stat"><small>受付総数</small><strong id="sTotal">0</strong></div><div class="stat"><small>新規・確認中</small><strong id="sOpen">0</strong></div><div class="stat"><small>優先対応</small><strong id="sHigh">0</strong></div><div class="stat"><small>対応完了</small><strong id="sDone">0</strong></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>受付内容を登録・編集</h2>
+<input type="hidden" id="editId">
+<div class="grid2"><div><label>受付日</label><input id="date" type="date"></div><div><label>対応状況</label><select id="status"><option>新規</option><option>確認中</option><option>返信案作成</option><option>予約案内</option><option>対応完了</option><option>保留</option></select></div></div>
+<div class="grid2"><div><label>氏名・呼称</label><input id="name" placeholder="例：山田 太郎"></div><div><label>連絡先（管理用）</label><input id="contact" placeholder="メール等／必要最小限"></div></div>
+<div class="grid2"><div><label>相談テーマ</label><select id="theme"><option>家計・収支</option><option>ライフプラン</option><option>資産形成</option><option>保険・保障</option><option>年金・社会保障</option><option>住宅・ローン</option><option>教育資金</option><option>個人事業主・経営</option><option>その他</option></select></div><div><label>対応優先度</label><select id="priority"><option>通常</option><option>優先</option><option>至急</option></select></div></div>
+<div class="grid2"><div><label>希望連絡方法</label><select id="method"><option>メール</option><option>電話</option><option>オンライン面談</option><option>その他</option></select></div><div><label>予算・希望料金</label><input id="budget" placeholder="例：5,000円程度／未定"></div></div>
+<div class="grid2"><div><label>希望相談日</label><input id="preferred" type="date"></div><div><label>希望メニュー</label><select id="menu"><option>初回相談</option><option>家計診断</option><option>ライフプラン作成</option><option>資産形成診断</option><option>保険・保障診断</option><option>年金・社会保障確認</option><option>事業主向けFP相談</option><option>継続フォロー</option><option>未定</option></select></div></div>
+<label>相談内容・受付メモ</label><textarea id="content" placeholder="相談の概要を記録。口座番号・マイナンバー等の機微情報は入力しないでください。"></textarea>
+<label>対応履歴・確認結果</label><textarea id="history" placeholder="確認したこと、連絡日時、次の対応など"></textarea>
+<div class="actions"><button id="save">受付を保存</button><button class="secondary" id="clear">入力をクリア</button><button class="secondary" id="delete" disabled>この受付を削除</button></div>
+<h3>受付内容の確認・不足情報</h3><div class="result" id="checks">受付内容を入力すると、確認事項を表示します。</div>
+</section>
+<section class="panel">
+<h2>受付一覧・対応支援</h2>
+<div class="toolbar"><input id="search" placeholder="氏名・内容を検索"><select id="filter"><option value="">すべての状況</option><option>新規</option><option>確認中</option><option>返信案作成</option><option>予約案内</option><option>対応完了</option><option>保留</option></select></div>
+<div class="list" id="list"></div>
+<h3>一次返信・予約案内の下書き</h3>
+<div class="actions"><button id="reply">一次返信案を作成</button><button id="booking" class="secondary">予約案内文を作成</button><button id="copy" class="secondary">文章をコピー</button></div>
+<div class="result" id="draft">一覧から受付を選び、「一次返信案」または「予約案内文」を作成してください。</div>
+<p class="muted">返信案は必ず内容・料金・日程・法令上の業務範囲を人が確認してから使用してください。</p>
+<h3>データ管理</h3>
+<div class="actions"><button id="export">JSONバックアップ</button><button id="csv" class="secondary">CSV出力</button><button id="importBtn" class="secondary">JSON読込</button><button id="print" class="secondary">印刷・PDF</button><button id="wipe" class="danger">全データ削除</button><input id="file" type="file" accept=".json,application/json" class="hidden"></div>
+<p class="muted">顧客管理・予約管理との自動同期、本人確認、メール送信は未実装です。JSON取込時は内容を確認し、重複登録に注意してください。</p>
+</section></div>
+<p class="footer">博多じんぱちFP事務所｜ローカル受付支援ツール v1.0</p>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), KEY='jinpachi_ai_reception_v1';
+let records=[],selected=null,draftText='';
+const fields=['date','status','name','contact','theme','priority','method','budget','preferred','menu','content','history'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[];}catch(e){records=[];}render();}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));render();}
+function val(id){return $(id).value.trim();}
+function formData(){let o={};fields.forEach(k=>o[k]=val(k));return o;}
+function reset(){fields.forEach(k=>$(k).value='');$('date').value=new Date().toISOString().slice(0,10);$('status').value='新規';$('priority').value='通常';$('theme').value='家計・収支';$('method').value='メール';$('menu').value='初回相談';$('editId').value='';$('delete').disabled=true;$('checks').textContent='受付内容を入力すると、確認事項を表示します。';}
+function checks(o){let a=[];if(!o.name)a.push('氏名・呼称が未入力');if(!o.contact)a.push('連絡先が未入力');if(!o.content)a.push('相談内容の概要が未入力');if(!o.preferred)a.push('希望相談日が未設定');if(!o.budget)a.push('予算・希望料金が未確認');if(o.priority==='至急')a.push('至急案件：緊急性・対応可能範囲を人が確認');if(/税額|申告|法律|訴訟|個別銘柄|売買指示/.test(o.content))a.push('税務・法律・個別投資判断等の資格業務境界を確認');if(!a.length)a.push('必須項目の大きな不足は見当たりません。本人確認・相談範囲・料金・日程を最終確認してください。');return '確認事項\\n'+a.map((x,i)=>(i+1)+'. '+x).join('\\n');}
+function render(){let q=$('search').value.toLowerCase(),f=$('filter').value;let arr=records.filter(r=>(!f||r.status===f)&&(!q||[r.name,r.contact,r.theme,r.content,r.menu].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));$('list').innerHTML=arr.length?arr.map(r=>`<div class="item ${selected===r.id?'active':''}" data-id="${esc(r.id)}"><strong>${esc(r.name||'氏名未入力')} <span class="pill ${r.priority==='至急'||r.priority==='優先'?'high':''}">${esc(r.priority)}</span><span class="pill ${r.status==='対応完了'?'done':''}">${esc(r.status)}</span></strong><div class="meta">${esc(r.date)}｜${esc(r.theme)}｜${esc(r.menu)}</div><div class="meta">${esc((r.content||'').slice(0,75))}</div></div>`).join(''):'<p class="muted">該当する受付はありません。</p>';
+$('sTotal').textContent=records.length;$('sOpen').textContent=records.filter(r=>['新規','確認中','返信案作成','予約案内','保留'].includes(r.status)).length;$('sHigh').textContent=records.filter(r=>['優先','至急'].includes(r.priority)&&r.status!=='対応完了').length;$('sDone').textContent=records.filter(r=>r.status==='対応完了').length;}
+function selectedRecord(){return records.find(r=>r.id===selected);}
+$('save').onclick=()=>{let o=formData();if(!o.name&&!o.content){alert('氏名または相談内容を入力してください。');return;}let id=$('editId').value||('R'+Date.now());let old=records.find(r=>r.id===id);let r={...old,...o,id,created:old?.created||new Date().toISOString(),updated:new Date().toISOString()};if(old)records=records.map(x=>x.id===id?r:x);else records.push(r);selected=id;persist();$('editId').value=id;$('delete').disabled=false;$('checks').textContent=checks(r);alert('受付を保存しました。');};
+$('clear').onclick=()=>{reset();selected=null;render();$('draft').textContent='一覧から受付を選択してください。';};
+$('delete').onclick=()=>{let id=$('editId').value;if(id&&confirm('この受付を削除しますか？')){records=records.filter(r=>r.id!==id);selected=null;reset();persist();}};
+$('list').onclick=e=>{let el=e.target.closest('[data-id]');if(!el)return;let r=records.find(x=>x.id===el.dataset.id);if(!r)return;selected=r.id;fields.forEach(k=>$(k).value=r[k]||'');$('editId').value=r.id;$('delete').disabled=false;$('checks').textContent=checks(r);render();};
+$('search').oninput=render;$('filter').onchange=render;
+fields.forEach(k=>$(k).addEventListener('input',()=>{$('checks').textContent=checks(formData());}));
+function makeReply(booking){let r=selectedRecord()||formData();if(!r.name&&!r.content){alert('受付を選択するか、受付内容を入力してください。');return;}let name=r.name||'お客様';let date=r.preferred||'ご希望日を確認のうえ';let text=booking?`${name} 様\\n\\n博多じんぱちFP事務所へお問い合わせいただき、ありがとうございます。\\n\\nご希望の相談メニュー：${r.menu||'未定'}\\nご希望日：${date}\\n相談方法：${r.method||'未確認'}\\n\\n日程・担当者の対応可否を確認し、改めて候補をご案内いたします。現時点では予約確定ではございません。\\n\\nどうぞよろしくお願いいたします。\\n博多じんぱちFP事務所`:`${name} 様\\n\\n博多じんぱちFP事務所へお問い合わせいただき、ありがとうございます。\\n\\nご相談テーマ：${r.theme||'未確認'}\\nご希望メニュー：${r.menu||'未定'}\\nご希望の連絡方法：${r.method||'未確認'}\\n\\n内容を確認のうえ、相談範囲・料金・必要資料・日程についてご案内いたします。追加で確認したい事項がある場合は、改めてご連絡いたします。\\n\\nなお、税務申告・法律判断・個別金融商品の売買判断など、資格や契約上の範囲を超える業務はお受けできない場合があります。\\n\\nどうぞよろしくお願いいたします。\\n博多じんぱちFP事務所`;draftText=text;$('draft').textContent=text;if(selected){let x=records.find(z=>z.id===selected);if(x){x.status=booking?'予約案内':'返信案作成';x.updated=new Date().toISOString();persist();}}}
+$('reply').onclick=()=>makeReply(false);$('booking').onclick=()=>makeReply(true);$('copy').onclick=async()=>{if(!draftText){alert('先に返信案を作成してください。');return;}try{await navigator.clipboard.writeText(draftText);alert('文章をコピーしました。');}catch(e){alert('コピーできません。文章を選択してコピーしてください。');}};
+function download(name,data,type){let b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+$('export').onclick=()=>download('jinpachi_reception_backup.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),records},null,2),'application/json');
+$('csv').onclick=()=>{let cols=['id',...fields,'created','updated'];let csv=[cols.join(','),...records.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\r\\n');download('jinpachi_reception.csv','\\ufeff'+csv,'text/csv;charset=utf-8');};
+$('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),a=Array.isArray(d)?d:d.records;if(!Array.isArray(a))throw Error('records配列がありません');if(!confirm(a.length+'件を現在の受付データに追加しますか？'))return;let ids=new Set(records.map(x=>x.id));a.forEach(x=>{if(x&&typeof x==='object'){let id=x.id||'R'+Date.now()+Math.random().toString(36).slice(2,6);if(ids.has(id))id+='_'+Math.random().toString(36).slice(2,5);ids.add(id);records.push({...x,id});}});persist();alert('JSONを追加読込しました。');}catch(err){alert('読込エラー：'+err.message);}e.target.value='';};
+$('print').onclick=()=>window.print();$('wipe').onclick=()=>{if(confirm('全受付データを削除します。この操作は取り消せません。')){records=[];selected=null;localStorage.removeItem(KEY);reset();render();}};
+$('date').value=new Date().toISOString().slice(0,10);load();reset();render();
+})();
+</script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜AI営業・サービス提案</title>
+<style>
+:root{--navy:#17324d;--blue:#246b9a;--bg:#f3f6f9;--line:#d8e0e8;--ink:#203040;--muted:#637487;--green:#16794b;--red:#a83232}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:20px max(16px,calc((100% - 1200px)/2))}header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d9e7f2;font-size:13px}
+main{max-width:1200px;margin:20px auto;padding:0 14px 40px}.notice{background:#fff7e6;border:1px solid #f1d49a;border-radius:9px;padding:11px 14px;margin-bottom:15px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;color:var(--navy)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h2{font-size:17px;color:var(--navy);margin:0 0 12px}h3{font-size:14px;margin:15px 0 7px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5df;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:72px;resize:vertical}.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:7px;padding:9px 13px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;margin:5px 4px 0 0}button.secondary{background:#e8eef4;color:var(--navy)}button.danger{background:var(--red)}
+.actions,.toolbar{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.toolbar{margin:0 0 10px}.toolbar input,.toolbar select{max-width:220px}
+.list{max-height:460px;overflow:auto;border-top:1px solid var(--line)}.item{padding:10px 7px;border-bottom:1px solid var(--line);cursor:pointer}.item:hover,.item.active{background:#eef5fa}.item strong{display:block}.meta,.muted{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:20px;background:#e9eff5;padding:2px 8px;font-size:11px;margin:2px}.pill.good{background:#e3f4eb;color:var(--green)}
+.result{white-space:pre-wrap;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:11px;min-height:90px;font-size:13px}.product{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}.product b{color:var(--navy)}.hidden{display:none}.footer{font-size:11px;color:var(--muted);margin-top:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}.no-print,button,.toolbar{display:none!important}.layout{display:block}.panel{break-inside:avoid;margin-bottom:12px}.list{max-height:none}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所｜AI営業・サービス提案システム</h1><p>相談ニーズの整理・サービス候補選定・提案書下書き・見積管理</p></header>
+<main>
+<div class="notice"><b>営業支援ツール：</b>入力情報からルールベースでサービス候補と提案文を作成します。AI APIによる自律営業・顧客への自動送信・契約締結・金融商品の勧誘は行いません。提案内容・料金・業務範囲は担当者が確認してください。</div>
+<section class="stats">
+<div class="stat"><small>提案案件数</small><strong id="nTotal">0</strong></div><div class="stat"><small>提案作成済み</small><strong id="nDraft">0</strong></div><div class="stat"><small>見積合計</small><strong id="nAmount">0円</strong></div><div class="stat"><small>受注・契約</small><strong id="nWon">0</strong></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>営業案件・相談ニーズ登録</h2><input id="eid" type="hidden">
+<div class="g2"><div><label>登録日</label><input id="date" type="date"></div><div><label>案件状況</label><select id="status"><option>新規</option><option>ヒアリング中</option><option>提案作成</option><option>提案済み</option><option>検討中</option><option>受注・契約</option><option>失注</option><option>保留</option></select></div></div>
+<div class="g2"><div><label>顧客名・呼称</label><input id="name" placeholder="例：山田様"></div><div><label>顧客番号（任意）</label><input id="customerNo" placeholder="顧客管理番号"></div></div>
+<div class="g2"><div><label>主な相談テーマ</label><select id="theme"><option>家計・収支</option><option>ライフプラン</option><option>資産形成</option><option>保険・保障</option><option>年金・社会保障</option><option>住宅・ローン</option><option>教育資金</option><option>個人事業主・経営</option><option>複数テーマ</option><option>その他</option></select></div><div><label>希望予算（円）</label><input id="budget" type="number" min="0" step="1000" placeholder="未定なら空欄"></div></div>
+<label>顧客の希望・困りごと</label><textarea id="needs" placeholder="顧客の言葉・希望・困りごとを簡潔に記録"></textarea>
+<label>現状・確認できている情報</label><textarea id="facts" placeholder="確認済みの事実と、未確認情報を分けて記録"></textarea>
+<label>制約・注意事項</label><textarea id="constraints" placeholder="期限、予算、家族同意、資格業務範囲など"></textarea>
+<div class="g2"><div><label>担当者</label><input id="owner" value="営業担当"></div><div><label>次回対応日</label><input id="nextDate" type="date"></div></div>
+<div class="actions"><button id="save">案件を保存</button><button id="clear" class="secondary">新規入力</button><button id="del" class="danger" disabled>案件削除</button></div>
+<h3>提案前の確認事項</h3><div id="checks" class="result">相談内容を入力すると確認事項を表示します。</div>
+</section>
+<section class="panel">
+<h2>サービス候補・提案作成</h2>
+<div class="toolbar"><input id="search" placeholder="案件名・相談内容を検索"><select id="filter"><option value="">すべての状況</option><option>新規</option><option>ヒアリング中</option><option>提案作成</option><option>提案済み</option><option>検討中</option><option>受注・契約</option><option>失注</option><option>保留</option></select></div>
+<div class="list" id="list"></div>
+<h3>推奨サービス候補</h3><div id="suggestions"><p class="muted">案件を選択してください。</p></div>
+<div class="g2"><div><label>提案サービス</label><select id="service"></select></div><div><label>提案料金（円・税区分別途確認）</label><input id="price" type="number" min="0" step="1000" value="5500"></div></div>
+<div class="g2"><div><label>想定納期・期間</label><input id="period" value="初回相談後に確定"></div><div><label>提案有効期限</label><input id="expiry" type="date"></div></div>
+<label>成果物・提供内容（提案に反映）</label><textarea id="deliverables" placeholder="サービス選択後に標準内容を表示。必要に応じて編集"></textarea>
+<div class="actions"><button id="generate">提案書を作成</button><button id="copy" class="secondary">提案文をコピー</button><button id="saveProposal" class="secondary">提案内容を案件に保存</button></div>
+<h3>提案書プレビュー</h3><div id="proposal" class="result">案件を選択し、サービス候補を確認して提案書を作成してください。</div>
+</section></div>
+<section class="panel" style="margin-top:14px">
+<h2>サービス料金・成果物マスター</h2><p class="muted">以下は事務所の初期検討用の仮料金です。市場相場・法令・原価・提供時間を検証した確定価格ではありません。契約前に必ず調整してください。</p>
+<div id="catalog"></div>
+<div class="actions no-print"><button id="export">JSONバックアップ</button><button id="csv" class="secondary">CSV出力</button><button id="importBtn" class="secondary">JSON読込</button><button id="print" class="secondary">印刷・PDF</button><button id="wipe" class="danger">全案件削除</button><input id="file" type="file" accept=".json,application/json" class="hidden"></div>
+</section>
+<p class="footer">博多じんぱちFP事務所｜営業・サービス提案 v1.0｜データはこのブラウザ内に保存されます。</p>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),KEY='jinpachi_ai_sales_v1';
+const catalog=[
+{id:'intro',name:'初回FP相談',price:5500,unit:'60分',deliver:'相談内容の整理／現状・希望のヒアリング／課題と次の確認事項の一覧'},
+{id:'kakei',name:'家計診断',price:11000,unit:'1世帯',deliver:'収支一覧／支出構成／改善候補／家計改善アクション案'},
+{id:'life',name:'ライフプラン作成',price:22000,unit:'1世帯',deliver:'前提条件一覧／年次収支・資産推移の概算／資金不足時期／対策比較'},
+{id:'asset',name:'資産形成診断',price:11000,unit:'1回',deliver:'資産構成表／積立シミュレーション／リスク確認事項／見直し論点'},
+{id:'insurance',name:'保険・保障診断',price:11000,unit:'1世帯',deliver:'加入保障一覧／保障目的の整理／不足・重複の確認候補／質問事項'},
+{id:'pension',name:'年金・社会保障確認',price:11000,unit:'1回',deliver:'年金資料確認リスト／受給見込の整理／制度確認事項／老後収支の論点'},
+{id:'housing',name:'住宅・ローン資金計画',price:16500,unit:'1案件',deliver:'返済負担の概算／諸費用確認リスト／金利変動時の比較／資金計画論点'},
+{id:'education',name:'教育資金計画',price:11000,unit:'1世帯',deliver:'進路別費用の入力表／準備時期／積立計画／不足時の検討事項'},
+{id:'business',name:'個人事業主・経営者FP相談',price:22000,unit:'1案件',deliver:'事業・家計資金の整理／資金繰り確認／予備資金・借入の論点／行動計画'},
+{id:'follow',name:'継続フォロー',price:5500,unit:'60分',deliver:'前回計画の進捗確認／変化点の整理／次回までの行動項目'}
+];
+let data=[],selected=null,proposalText='';
+const fields=['date','status','name','customerNo','theme','budget','needs','facts','constraints','owner','nextDate'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'[]');data=Array.isArray(x)?x:[]}catch(e){data=[]}render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function form(){let x={};fields.forEach(k=>x[k]=$(k).value.trim());return x}
+function current(){return data.find(x=>x.id===selected)}
+function reset(){fields.forEach(k=>$(k).value='');$('date').value=new Date().toISOString().slice(0,10);$('status').value='新規';$('theme').value='家計・収支';$('owner').value='営業担当';$('eid').value='';$('del').disabled=true;$('checks').textContent='相談内容を入力すると確認事項を表示します。';}
+function check(x){let a=[];if(!x.name)a.push('顧客名・呼称を確認');if(!x.needs)a.push('顧客本人の希望・困りごとを具体化');if(!x.facts)a.push('収入・支出・資産等の必要資料と事実確認');if(!x.budget)a.push('予算・料金許容範囲を確認');if(!x.constraints)a.push('期限・家族同意・業務範囲などの制約を確認');if(/税額|申告|法律|訴訟|個別銘柄|売買指示/.test((x.needs||'')+(x.facts||'')))a.push('税務・法律・個別金融商品の売買判断等の資格業務境界を確認');if(!a.length)a.push('基本情報は入力済み。前提・資料の正確性・料金・成果物・業務範囲を最終確認');return '提案前チェック\\n'+a.map((v,i)=>(i+1)+'. '+v).join('\\n')}
+function render(){let q=$('search').value.toLowerCase(),f=$('filter').value;let arr=data.filter(x=>(!f||x.status===f)&&(!q||[x.name,x.theme,x.needs,x.customerNo].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));$('list').innerHTML=arr.length?arr.map(x=>`<div class="item ${selected===x.id?'active':''}" data-id="${esc(x.id)}"><strong>${esc(x.name||'顧客名未入力')} <span class="pill">${esc(x.status)}</span></strong><div class="meta">${esc(x.date)}｜${esc(x.theme)}｜${esc(x.owner)}</div><div class="meta">${esc((x.needs||'').slice(0,70))}</div></div>`).join(''):'<p class="muted">案件はまだありません。</p>';
+$('nTotal').textContent=data.length;$('nDraft').textContent=data.filter(x=>x.proposal).length;$('nAmount').textContent=data.reduce((s,x)=>s+(Number(x.proposal?.price)||0),0).toLocaleString()+'円';$('nWon').textContent=data.filter(x=>x.status==='受注・契約').length;}
+function recommend(x){let t=x.theme||'',s=[];if(t==='家計・収支')s=['kakei','life','follow'];else if(t==='ライフプラン')s=['life','pension','education'];else if(t==='資産形成')s=['asset','life','follow'];else if(t==='保険・保障')s=['insurance','life'];else if(t==='年金・社会保障')s=['pension','life'];else if(t==='住宅・ローン')s=['housing','life'];else if(t==='教育資金')s=['education','life'];else if(t==='個人事業主・経営')s=['business','life','kakei'];else s=['intro','kakei','life'];if(x.needs&&/初回|まず相談|何から/.test(x.needs))s.unshift('intro');return [...new Set(s)].map(id=>catalog.find(c=>c.id===id)).filter(Boolean)}
+function fillService(c){$('service').value=c.id;$('price').value=c.price;$('deliverables').value=c.deliver}
+function renderCatalog(){$('catalog').innerHTML=catalog.map(c=>`<div class="product"><b>${esc(c.name)}</b>　${c.price.toLocaleString()}円（仮）／${esc(c.unit)}<div class="meta">成果物：${esc(c.deliver)}</div></div>`).join('')}
+$('service').innerHTML=catalog.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+$('service').onchange=()=>fillService(catalog.find(c=>c.id===$('service').value));
+$('save').onclick=()=>{let x=form();if(!x.name&&!x.needs){alert('顧客名または相談ニーズを入力してください。');return}let id=$('eid').value||'S'+Date.now(),old=data.find(z=>z.id===id),r={...old,...x,id,created:old?.created||new Date().toISOString(),updated:new Date().toISOString()};data=old?data.map(z=>z.id===id?r:z):[...data,r];selected=id;$('eid').value=id;$('del').disabled=false;$('checks').textContent=check(r);save();alert('営業案件を保存しました。')};
+$('clear').onclick=()=>{reset();selected=null;render();$('suggestions').innerHTML='<p class="muted">案件を選択してください。</p>'};
+$('del').onclick=()=>{if(selected&&confirm('この案件を削除しますか？')){data=data.filter(x=>x.id!==selected);selected=null;reset();save()}};
+$('list').onclick=e=>{let el=e.target.closest('[data-id]');if(!el)return;let x=data.find(z=>z.id===el.dataset.id);if(!x)return;selected=x.id;fields.forEach(k=>$(k).value=x[k]||'');$('eid').value=x.id;$('del').disabled=false;$('checks').textContent=check(x);let rec=recommend(x);$('suggestions').innerHTML=rec.map(c=>`<div class="product"><b>${esc(c.name)}</b>　${c.price.toLocaleString()}円（仮）<div class="meta">${esc(c.deliver)}</div><button data-service="${c.id}">このサービスを選択</button></div>`).join('');$('suggestions').querySelectorAll('[data-service]').forEach(b=>b.onclick=()=>fillService(catalog.find(c=>c.id===b.dataset.service)));if(x.proposal){$('service').value=x.proposal.serviceId;$('price').value=x.proposal.price;$('period').value=x.proposal.period;$('expiry').value=x.proposal.expiry;$('deliverables').value=x.proposal.deliverables;$('proposal').textContent=x.proposal.text;proposalText=x.proposal.text}else{$('proposal').textContent='サービスを選択して提案書を作成してください。';proposalText=''}render()};
+$('search').oninput=render;$('filter').onchange=render;fields.forEach(k=>$(k).addEventListener('input',()=>{$('checks').textContent=check(form())}));
+$('generate').onclick=()=>{let x=current()||form();if(!x.name&&!x.needs){alert('案件を選択するか、相談内容を入力してください。');return}let c=catalog.find(z=>z.id===$('service').value),price=Number($('price').value)||0;if(!c){alert('サービスを選択してください。');return}let today=new Date().toLocaleDateString('ja-JP');proposalText=`博多じんぱちFP事務所\\nサービス提案書（案）\\n作成日：${today}\\n\\n【お客様】${x.name||'未記入'} 様\\n【相談テーマ】${x.theme||'未確認'}\\n【ご相談の希望】${x.needs||'詳細ヒアリング後に確定'}\\n\\n【ご提案サービス】${c.name}\\n【提供内容・成果物】\\n${$('deliverables').value||c.deliver}\\n\\n【料金】${price.toLocaleString()}円（税区分・追加費用・支払条件は契約前に明示）\\n【想定期間】${$('period').value}\\n【提案有効期限】${$('expiry').value||'別途協議'}\\n\\n【前提・確認事項】\\n${x.facts||'必要資料・数値は契約前に確認します。'}\\n${x.constraints||'制約条件はヒアリングで確認します。'}\\n\\n【業務範囲】本提案はFP相談・情報整理・試算支援の案です。税務申告、法律事務、個別金融商品の売買判断等、資格・法令上の制限がある業務は含みません。\\n\\n【次の手順】前提・成果物・料金・納期・キャンセル条件をご確認いただき、双方合意後に契約・着手します。\\n\\n※本書は提案下書きであり、契約成立・成果保証・金融商品の推奨を意味しません。`; $('proposal').textContent=proposalText;if(selected){let r=current();r.status='提案作成';r.updated=new Date().toISOString();save()}};
+$('copy').onclick=async()=>{if(!proposalText){alert('先に提案書を作成してください。');return}try{await navigator.clipboard.writeText(proposalText);alert('提案文をコピーしました。')}catch(e){alert('コピーできません。文章を選択してコピーしてください。')}};
+$('saveProposal').onclick=()=>{if(!selected||!proposalText){alert('案件を選択し、提案書を作成してください。');return}let r=current();r.proposal={serviceId:$('service').value,service:catalog.find(c=>c.id===$('service').value)?.name,price:Number($('price').value)||0,period:$('period').value,expiry:$('expiry').value,deliverables:$('deliverables').value,text:proposalText};r.updated=new Date().toISOString();save();alert('提案内容を案件に保存しました。')};
+function dl(name,txt,type){let u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('export').onclick=()=>dl('jinpachi_sales_backup.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),records:data},null,2),'application/json');
+$('csv').onclick=()=>{let cols=['id',...fields,'proposal'];let rows=[cols.join(','),...data.map(x=>cols.map(k=>'"'+String(k==='proposal'?(x.proposal?.text||''):x[k]??'').replace(/"/g,'""')+'"').join(','))];dl('jinpachi_sales.csv','\\ufeff'+rows.join('\\r\\n'),'text/csv;charset=utf-8')};
+$('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text()),a=Array.isArray(v)?v:v.records;if(!Array.isArray(a))throw Error('records配列がありません');if(confirm(a.length+'件を追加読込しますか？')){let ids=new Set(data.map(x=>x.id));a.forEach(x=>{if(x&&typeof x==='object'){let id=x.id||'S'+Date.now()+Math.random().toString(36).slice(2,5);if(ids.has(id))id+='_copy';ids.add(id);data.push({...x,id})}});save();alert('読込完了')}}catch(err){alert('読込エラー：'+err.message)}e.target.value=''};
+$('print').onclick=()=>window.print();$('wipe').onclick=()=>{if(confirm('すべての営業案件を削除しますか？')){data=[];selected=null;localStorage.removeItem(KEY);reset();save()}};
+$('date').value=new Date().toISOString().slice(0,10);renderCatalog();fillService(catalog[0]);load();reset();render();
+})();
+</script></body></html>
