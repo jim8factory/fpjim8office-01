@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web完結型ファイナンシャルプランニング</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Yu Gothic",sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#333;
+    line-height:1.8;
+}
+
+ body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      /* ↓ 表示したい画像ファイルのパスに変更してください */
+      background-image: url('image_14de03d0.jpg');
+      background-size: cover;       /* 画面いっぱいに拡大・縮小 */
+      background-position: center;  /* 画像を中央に配置 */
+      background-repeat: no-repeat; /* 繰り返し表示しない */
+      z-index: -1;                  /* コンテンツの背面に配置 */
+}
+    
+
+.hero{
+    background:linear-gradient(135deg,#0d47a1,#1565c0,#1976d2);
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    font-size:1.2rem;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:50px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2rem;
+    color:#1565c0;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#1565c0;
+    margin-bottom:10px;
+}
+
+.highlight{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.highlight p{
+    margin-bottom:15px;
+}
+
+.process{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+
+.step{
+    background:white;
+    width:220px;
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.step-number{
+    width:50px;
+    height:50px;
+    margin:auto;
+    border-radius:50%;
+    background:#1565c0;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.5rem;
+    margin-bottom:15px;
+}
+
+.cta{
+    background:#1565c0;
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+.cta h2{
+    margin-bottom:15px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#222;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1>Web完結型ファイナンシャルプランニング</h1>
+    <p>
+        スマホ1台で相談から分析・レポート作成まで完結。
+        AIとFPが連携し、誰でも利用できる次世代の資産形成サービスを実現します。
+    </p>
+</section>
+
+<div class="container">
+
+    <h2 class="section-title">ファイナンシャルプランニングとは</h2>
+
+    <div class="highlight">
+        <p>
+            ファイナンシャルプランニング（FP）とは、
+            人生設計に必要なお金の計画を総合的にサポートするサービスです。
+        </p>
+
+        <p>
+            家計、保険、税金、住宅購入、教育資金、老後資金、相続など、
+            人生に関わるお金の課題を解決します。
+        </p>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">なぜWeb完結が必要なのか</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>⏰ 時間不足</h3>
+            <p>
+                忙しい現代人はFP事務所へ行く時間を確保することが難しくなっています。
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📍 地域格差</h3>
+            <p>
+                地方や離島では相談できるFPが限られています。
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💴 コスト削減</h3>
+            <p>
+                来店対応・郵送・書類管理コストを大幅に削減できます。
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI活用</h3>
+            <p>
+                自動分析により迅速で高品質なサービスを提供できます。
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">利用の流れ</h2>
+
+    <div class="process">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>情報入力</h3>
+            <p>スマホから簡単入力</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>AI分析</h3>
+            <p>家計・資産状況を自動診断</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>レポート作成</h3>
+            <p>結果を自動作成</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>FP相談</h3>
+            <p>必要時のみ専門家対応</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">博多じんぱちFP事務所のビジョン</h2>
+
+    <div class="highlight">
+
+        <p>
+            「人に会わなくても相談できる。必要な時だけ専門家につながる。」
+        </p>
+
+        <p>
+            AIとFPのハイブリッドにより、
+            全国どこからでも質の高い金融サービスを提供します。
+        </p>
+
+        <p>
+            将来的には家計診断・保険見直し・資産運用・相続対策を
+            すべてWeb上で完結できることを目指します。
+        </p>
+
+    </div>
+
+</div>
+
+<section class="cta">
+    <h2>未来のFPサービスへ</h2>
+    <p>
+        Web完結 × AI × FPの融合により、
+        誰もが気軽に資産形成を相談できる社会を実現します。
+    </p>
+</section>
+
+<footer>
+    © 博多じんぱちFP事務所
+</footer>
+
+</body>
+</html>
