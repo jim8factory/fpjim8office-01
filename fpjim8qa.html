@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よくある質問（Q&A・音声読み上げ対応） | ファイナンシャルプランナー事務所</title>
+<style>
+  /* ベース設定（背景画像の固定） */
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.7;
+    color: #333;
+    margin: 0;
+    padding: 40px 20px;
+
+    /* ▼ ここから背景画像の設定 ▼ */
+    /* 1. 白の半透明グラデーションを重ねて文字を読みやすくしつつ、画像を指定 */
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
+      url('fpjim8ofice.jpg'); /* ← ここを実際の画像パスやURLに変更してください */
+    
+    /* 2. 背景画像を画面に固定（スクロールしても動かない） */
+    background-attachment: fixed;
+    
+    /* 3. 画面サイズに合わせて画像を隙間なく拡大・縮小 */
+    background-size: cover;
+    
+    /* 4. 画像の中央を基準に表示 */
+    background-position: center center;
+    background-repeat: no-repeat;
+    /* ▲ ここまで背景画像の設定 ▲ */
+  }
+
+  /* コンテナ（背景がうっすら透ける白） */
+  .fp-qa-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.94); /* 94%の不透明度で上品に透けさせる */
+    backdrop-filter: blur(4px); /* 背景をわずかにぼかす（対応ブラウザのみ） */
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  /* メインタイトル */
+  .fp-qa-title {
+    text-align: center;
+    font-size: 26px;
+    color: #1a365d;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .fp-qa-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+  }
+
+  /* 全体読み上げコントロールバー */
+  .fp-speech-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background-color: #f4f7fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .fp-btn-all {
+    background-color: #1a365d;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s;
+  }
+
+  .fp-btn-all:hover {
+    background-color: #2c5282;
+  }
+
+  .fp-btn-all.is-playing {
+    background-color: #c53030;
+  }
+
+  .fp-speed-select {
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+    font-size: 14px;
+    color: #1a365d;
+    background-color: #fff;
+    cursor: pointer;
+  }
+
+  /* カテゴリー見出し */
+  .fp-qa-category {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1a365d;
+    border-left: 5px solid #c59b27;
+    padding-left: 12px;
+    margin: 35px 0 15px;
+  }
+
+  /* アコーディオン（Q&Aアイテム） */
+  .fp-qa-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+  }
+
+  .fp-qa-item.is-reading {
+    border: 2px solid #c59b27;
+    box-shadow: 0 0 10px rgba(197, 155, 39, 0.2);
+  }
+
+  /* 質問部分（summary） */
+  .fp-qa-question {
+    padding: 18px 45px 18px 20px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #1a365d;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .fp-qa-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .fp-qa-question::before {
+    content: "Q";
+    display: inline-block;
+    background-color: #1a365d;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .fp-qa-question::after {
+    content: "＋";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #c59b27;
+    font-weight: bold;
+  }
+
+  .fp-qa-item[open] .fp-qa-question::after {
+    content: "－";
+  }
+
+  .fp-qa-item[open] .fp-qa-question {
+    border-bottom: 1px dashed #e2e8f0;
+    background-color: #f4f7fa;
+    border-radius: 6px 6px 0 0;
+  }
+
+  /* 回答部分 */
+  .fp-qa-answer {
+    padding: 20px;
+    font-size: 15px;
+    color: #4a5568;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .fp-qa-answer::before {
+    content: "A";
+    display: inline-block;
+    background-color: #c59b27;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .fp-qa-answer-content {
+    flex: 1;
+  }
+
+  .fp-qa-answer-content ul {
+    margin: 10px 0;
+    padding-left: 20px;
+  }
+
+  .fp-qa-note {
+    font-size: 13px;
+    color: #718096;
+    margin-top: 10px;
+    display: block;
+  }
+
+  /* 個別読み上げボタン */
+  .fp-speak-btn {
+    margin-top: 14px;
+    background-color: #edf2f7;
+    color: #1a365d;
+    border: 1px solid #cbd5e0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+  }
+
+  .fp-speak-btn:hover {
+    background-color: #e2e8f0;
+  }
+
+  .fp-speak-btn.is-playing {
+    background-color: #c59b27;
+    color: #fff;
+    border-color: #c59b27;
+  }
+
+  /* スマホ対応 */
+  @media (max-width: 600px) {
+    body {
+      padding: 20px 10px;
+    }
+    .fp-qa-container {
+      padding: 25px 15px;
+    }
+    .fp-qa-title {
+      font-size: 22px;
+    }
+    .fp-qa-question {
+      font-size: 15px;
+      padding: 15px 40px 15px 15px;
+    }
+    .fp-qa-answer {
+      padding: 15px;
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="fp-qa-container">
+  <h1 class="fp-qa-title">よくある質問（Q&amp;A）</h1>
+  <p class="fp-qa-subtitle">ご相談前に多く寄せられるご質問をまとめました（音声読み上げ対応）</p>
+
+  <!-- 全体コントロール -->
+  <div class="fp-speech-controls">
+    <button type="button" id="readAllBtn" class="fp-btn-all">🔊 すべてのQ&amp;Aを連続再生</button>
+    <label for="speechRate" style="font-size: 14px; color: #1a365d; font-weight: bold;">速度：</label>
+    <select id="speechRate" class="fp-speed-select">
+      <option value="0.9">ゆっくり (0.9倍)</option>
+      <option value="1.0" selected>標準 (1.0倍)</option>
+      <option value="1.2">少し速い (1.2倍)</option>
+      <option value="1.5">速い (1.5倍)</option>
+    </select>
+  </div>
+
+  <!-- カテゴリー1 -->
+  <h2 class="fp-qa-category">1. 料金・システムについて</h2>
+
+  <details class="fp-qa-item" open>
+    <summary class="fp-qa-question">相談料はいくらかかりますか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          初回相談は <strong>60分 5,000円（または無料）</strong> で承っております。2回目以降の個別相談やライフプラン表の作成については、プランに応じたお見積りとなります。料金は必ず事前にご提示し、ご納得いただいた上で進めますのでご安心ください。
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">オンライン（Zoomなど）での相談は可能ですか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          はい、全国どこからでもオンラインでご相談いただけます。パソコンやスマートフォンがあれば、ご自宅からリラックスしてご相談いただけます。対面でのご相談をご希望の場合は、当事務所またはご指定のカフェ等にて対応いたします。
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- カテゴリー2 -->
+  <h2 class="fp-qa-category">2. 中立性・勧誘について</h2>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">保険や金融商品の無理な勧誘はありませんか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          一切ございません。当事務所は特定の金融機関や保険会社に属さない「独立系FP事務所」です。商品の販売手数料ではなく、お客様からのご相談料を主な収益としているため、完全に中立的な立場から最適な選択肢をご提案いたします。
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">特定の金融商品（株や投資信託など）の銘柄を教えてもらえますか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          法律（金融商品取引法など）の定めにより、具体的な個別銘柄の推奨や売買のタイミングの指示は行っておりません。その代わり、NISAやiDeCoの仕組み、資産配分（アセットアロケーション）の考え方など、ご自身で納得して商品を選べるようになるための知識と基準を分かりやすくお伝えします。
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- カテゴリー3 -->
+  <h2 class="fp-qa-category">3. 相談内容・対象について</h2>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">お金の知識が全くないのですが、相談しても大丈夫でしょうか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          もちろんです。ご相談に来られる方の多くが「何から手をつけていいか分からない」という状態からスタートされています。専門用語は使わず、基礎から丁寧にご説明いたしますので、どんな些細なことでも安心してお話しください。
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">どのようなことを相談できますか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          家計の見直し、教育資金、住宅ローンの選び方・借り換え、老後資金の準備、資産形成（NISA・iDeCo）、保険の適正化、相続対策など、ライフプランに関わるお金全般のご相談が可能です。
+          <span class="fp-qa-note">※税務申告や法律事務など、他士業の独占業務に該当する具体的な手続きが必要な場合は、提携する税理士・司法書士などの専門家をご紹介いたします。</span>
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- カテゴリー4 -->
+  <h2 class="fp-qa-category">4. 事前準備・当日について</h2>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">相談の際に準備するものはありますか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          初回相談では、特別な書類がなくてもお話を伺えます。より具体的なアドバイスをご希望の場合は、以下の資料があるとスムーズです。
+          <ul>
+            <li>毎月の収入と支出がわかるもの（家計簿や通帳のメモなど）</li>
+            <li>現在加入中の保険証券</li>
+            <li>ねんきん定期便</li>
+            <li>住宅ローンの返済予定表（返済中の方）</li>
+          </ul>
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="fp-qa-item">
+    <summary class="fp-qa-question">夫婦や家族と一緒に相談してもいいですか？</summary>
+    <div class="fp-qa-answer">
+      <div class="fp-qa-answer-content">
+        <div class="fp-qa-text">
+          はい、大歓迎です。お金の計画はご家族で認識を共有することが非常に重要ですので、ぜひご一緒にお越しください（追加料金はかかりません）。
+        </div>
+        <button type="button" class="fp-speak-btn">🔊 音声で聴く</button>
+      </div>
+    </div>
+  </details>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const synth = window.speechSynthesis;
+    const qaItems = Array.from(document.querySelectorAll('.fp-qa-item'));
+    const readAllBtn = document.getElementById('readAllBtn');
+    const speechRateSelect = document.getElementById('speechRate');
+
+    let isReadingAll = false;
+    let currentAllIndex = 0;
+
+    function formatTextForSpeech(text) {
+      return text
+        .replace(/FP/g, 'エフピー')
+        .replace(/NISA/g, 'ニーサ')
+        .replace(/iDeCo/g, 'イデコ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function resetUI() {
+      qaItems.forEach(item => {
+        item.classList.remove('is-reading');
+        const btn = item.querySelector('.fp-speak-btn');
+        if (btn) {
+          btn.textContent = '🔊 音声で聴く';
+          btn.classList.remove('is-playing');
+        }
+      });
+      readAllBtn.textContent = '🔊 すべてのQ&Aを連続再生';
+      readAllBtn.classList.remove('is-playing');
+    }
+
+    function stopSpeech() {
+      isReadingAll = false;
+      synth.cancel();
+      resetUI();
+    }
+
+    function speakItem(item, onComplete) {
+      synth.cancel();
+      resetUI();
+
+      item.open = true;
+      item.classList.add('is-reading');
+
+      const btn = item.querySelector('.fp-speak-btn');
+      if (btn) {
+        btn.textContent = '⏹ 停止する';
+        btn.classList.add('is-playing');
+      }
+
+      if (isReadingAll) {
+        readAllBtn.textContent = '⏹ 連続再生を停止';
+        readAllBtn.classList.add('is-playing');
+        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      const qText = item.querySelector('.fp-qa-question').textContent;
+      const aText = item.querySelector('.fp-qa-text').textContent;
+      const fullText = formatTextForSpeech(`質問。${qText}。回答。${aText}`);
+
+      const utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = 'ja-JP';
+      utterance.rate = parseFloat(speechRateSelect.value);
+
+      utterance.onend = () => {
+        item.classList.remove('is-reading');
+        if (btn) {
+          btn.textContent = '🔊 音声で聴く';
+          btn.classList.remove('is-playing');
+        }
+        if (onComplete) {
+          onComplete();
+        } else {
+          resetUI();
+        }
+      };
+
+      utterance.onerror = () => {
+        stopSpeech();
+      };
+
+      synth.speak(utterance);
+    }
+
+    qaItems.forEach(item => {
+      const btn = item.querySelector('.fp-speak-btn');
+      btn.addEventListener('click', () => {
+        const wasPlaying = btn.classList.contains('is-playing');
+        stopSpeech();
+        if (!wasPlaying) {
+          speakItem(item);
+        }
+      });
+    });
+
+    readAllBtn.addEventListener('click', () => {
+      if (isReadingAll || synth.speaking) {
+        stopSpeech();
+        return;
+      }
+
+      isReadingAll = true;
+      currentAllIndex = 0;
+
+      function playNext() {
+        if (!isReadingAll || currentAllIndex >= qaItems.length) {
+          stopSpeech();
+          return;
+        }
+        const targetItem = qaItems[currentAllIndex];
+        currentAllIndex++;
+        speakItem(targetItem, playNext);
+      }
+
+      playNext();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      synth.cancel();
+    });
+  });
+</script>
+
+</body>
+</html>
