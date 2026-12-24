@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜AI事務長 業務管理</title>
+<style>
+:root{--navy:#17324d;--blue:#246b9e;--bg:#f2f5f8;--line:#dce4eb;--muted:#647589;--green:#16845b;--red:#b33d3d;--amber:#9a6811}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#203040;font-family:system-ui,"Yu Gothic",Meiryo,sans-serif}header{background:var(--navy);color:white;padding:22px max(16px,calc((100% - 1120px)/2))}h1{font-size:22px;margin:0}header p{font-size:13px;color:#dce8f1;margin:5px 0 0}main{max-width:1120px;margin:20px auto;padding:0 14px 40px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}nav button{background:#e1eaf1;color:#23445e}nav button.active{background:var(--blue);color:white}
+button{border:0;border-radius:8px;padding:9px 12px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary{background:#e2ebf2;color:#23445e}button.danger{background:#a63e3e}button.small{padding:5px 8px;font-size:11px}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:25px;font-weight:750;margin-top:4px}
+h2{font-size:17px;color:var(--navy);margin:20px 0 10px}h3{font-size:14px;margin:0 0 10px;color:var(--navy)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{padding:9px;border:1px solid var(--line);border-radius:7px;background:white;color:#203040;max-width:100%}input[type=text],textarea{width:100%}textarea{min-height:85px}label{font-size:12px;color:#506276;display:block;margin:8px 0 4px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field.full{grid-column:1/-1}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:8px;border-bottom:1px solid #e8edf1;text-align:left;vertical-align:top}th{background:#f7f9fb;color:var(--muted)}.scroll{overflow:auto}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f2f8;color:#275777;font-size:11px;margin:2px}.good{color:var(--green)}.bad{color:var(--red)}.amber{color:var(--amber)}.muted{color:var(--muted);font-size:12px;line-height:1.6}.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}.notice{padding:12px;background:#fff8e8;border:1px solid #efdfb8;border-radius:9px;font-size:12px;line-height:1.7;margin-top:12px}.task{border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0;background:#fff}.tasktop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.task h4{margin:5px 0;font-size:14px}.task p{font-size:12px;white-space:pre-wrap;margin:5px 0;color:#526477}.task select{padding:6px;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}main{padding:0 9px 30px}}
+@media print{nav,.no-print,button{display:none!important}.panel{display:block!important}.card,.task{break-inside:avoid}}
+</style></head><body>
+<header><h1>博多じんぱちFP事務所｜AI事務長 業務管理</h1><p>業務の優先順位付け・期限管理・リスク確認・AIへの作業指示作成を行う事務長支援ツール</p></header>
+<main>
+<nav class="no-print"><button class="active" data-tab="dashboard">業務ダッシュボード</button><button data-tab="tasks">業務・タスク管理</button><button data-tab="assistant">AI事務長の判断支援</button><button data-tab="rules">運用ルール</button><button data-tab="backup">保存・バックアップ</button></nav>
+<section class="panel active" id="dashboard">
+<div class="grid" id="metrics"></div>
+<h2>本日の優先業務</h2><div class="card" id="priority"></div>
+<h2>業務状況</h2><div class="card" id="statusSummary"></div>
+<div class="notice">このツールは登録されたタスクを基に、期限・重要度・安全確認項目から優先順位を算出します。外部サービスへの連絡、契約締結、送金、保険の加入・解約、税務申告などを自動実行するものではありません。</div>
+</section>
+<section class="panel" id="tasks">
+<h2>業務タスクの登録・編集</h2>
+<div class="card"><form id="taskForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="field"><label>業務名 *</label><input id="title" required maxlength="120" placeholder="例：ライフプラン診断レポート確認"></div>
+<div class="field"><label>担当</label><select id="owner"><option>AI事務長</option><option>AI受付</option><option>AI営業</option><option>AI家計分析</option><option>AIライフプラン</option><option>AI調査</option><option>AI検査</option><option>AI顧客管理</option><option>人間担当者</option></select></div>
+<div class="field"><label>分類</label><select id="category"><option>顧客対応</option><option>相談・分析</option><option>契約・同意</option><option>請求・入金</option><option>納品・フォロー</option><option>営業・広報</option><option>品質・検査</option><option>法令・安全確認</option><option>事務所運営</option></select></div>
+<div class="field"><label>期限</label><input id="due" type="date"></div>
+<div class="field"><label>重要度</label><select id="importance"><option value="3">高</option><option value="2" selected>中</option><option value="1">低</option></select></div>
+<div class="field"><label>状態</label><select id="state"><option>未着手</option><option>進行中</option><option>確認待ち</option><option>保留</option><option>完了</option></select></div>
+<div class="field full"><label>作業内容・完了条件</label><textarea id="detail" placeholder="何を確認し、何をもって完了とするか"></textarea></div>
+<div class="field full"><label>注意事項・リスク</label><textarea id="risk" placeholder="未確認事項、顧客への確認、資格業務の境界など"></textarea></div>
+</div><div class="row" style="margin-top:12px"><button type="submit">タスクを保存</button><button type="button" class="secondary" id="formReset">入力をクリア</button></div></form></div>
+<h2>登録済みタスク</h2><div class="card"><div class="row"><select id="taskFilter"><option value="">すべての状態</option><option>未着手</option><option>進行中</option><option>確認待ち</option><option>保留</option><option>完了</option></select><input id="taskSearch" placeholder="業務名・担当・内容で検索"></div><div id="taskList"></div></div>
+</section>
+<section class="panel" id="assistant">
+<h2>AI事務長の判断支援</h2>
+<div class="card"><h3>優先順位と確認事項</h3><p class="muted">登録タスクを機械的なルールで評価します。重要度・期限超過・期限までの日数・リスク記載の有無を表示します。</p><div id="advice"></div><button id="makePrompt">AIへの作業指示書を作成</button></div>
+<div class="card"><h3>AIへの指示書</h3><textarea id="prompt" placeholder="「AIへの作業指示書を作成」を押すと、タスクと注意事項をまとめます。コピーしてAIに渡せます。"></textarea><div class="row"><button id="copyPrompt">指示書をコピー</button><button class="secondary" id="downloadPrompt">TXT保存</button></div></div>
+<div class="card"><h3>AIからの回答・検査結果</h3><textarea id="aiResult" placeholder="AIが作成した作業結果・確認事項を貼り付けて記録できます。"></textarea><button id="saveResult" style="margin-top:8px">回答を記録</button><p id="resultStatus" class="muted"></p></div>
+<div class="notice"><b>AI連携の現状：</b>この版はローカルで動作する業務管理・指示書生成ツールです。AI APIを直接呼び出す機能は未接続です。ブラウザにAPIキーを埋め込む方式は漏えいリスクがあるため採用していません。実API接続には、認証付きサーバー側中継（APIキーをサーバーで保管）を用意する必要があります。</div>
+</section>
+<section class="panel" id="rules">
+<h2>事務長の運用ルール</h2><div class="card"><ol style="font-size:13px;line-height:1.9;padding-left:22px">
+<li><b>安全：</b>顧客資産・個人情報・送金・契約等に関わる操作は、人間の確認なしに実行しない。</li>
+<li><b>法令・許可：</b>税務・法律・投資助言等の資格業務に該当する判断は、業務範囲と専門家確認を明示する。</li>
+<li><b>品質：</b>根拠資料・計算条件・対象期間・未確認事項を記録する。根拠がない場合は断定せず「確認が必要」とする。</li>
+<li><b>顧客価値：</b>提案は顧客の目的・家計状況・リスク許容度・実行可能性を確認してから行う。</li>
+<li><b>保守：</b>データ変更前にバックアップし、変更履歴を残す。</li>
+<li><b>営業・契約：</b>料金・成果物・業務範囲・キャンセル条件を事前に説明する。</li>
+<li><b>継続改善：</b>苦情・修正・未完了理由をタスク化し、再発防止策を残す。</li>
+<li><b>資金計画：</b>売上見込と入金済みを分け、固定費・税社保準備金・運転資金を確認する。</li>
+</ol></div>
+<h2>判断の停止条件</h2><div class="card"><p class="muted">次のいずれかに該当する場合、AIは結論を出さず担当者へ差し戻す運用とします。</p><span class="pill">本人確認不足</span><span class="pill">根拠資料不足</span><span class="pill">法令・資格範囲が不明</span><span class="pill">金額・計算が不一致</span><span class="pill">顧客意向が不明</span><span class="pill">安全性を確認できない</span><span class="pill">個人情報の取扱いが不明</span></div>
+</section>
+<section class="panel" id="backup">
+<h2>保存・バックアップ</h2><div class="card"><div class="row"><button id="backup">全タスク・回答をJSON保存</button><label class="file secondary" for="restore">バックアップ復元</label><input id="restore" type="file" accept=".json,application/json"><button class="secondary" onclick="print()">印刷／PDF</button></div><p class="muted">タスク・AI回答メモはこのブラウザ内に保存されます。別端末との同期はありません。</p><p id="storage" class="muted"></p></div><div class="card"><h3>保存データの初期化</h3><button id="clear" class="danger">全データ削除</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const KEY='jinpachi_ai_manager_v1', $=id=>document.getElementById(id);
+let db=(()=>{try{let x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.tasks)?x:{tasks:[],aiNotes:[]}}catch{return{tasks:[],aiNotes:[]}}})();
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateDiff(d){if(!d)return null;let a=new Date();a.setHours(0,0,0,0);let b=new Date(d+'T00:00:00');return Math.round((b-a)/86400000)}
+function score(t){let s=Number(t.importance||2)*10,d=dateDiff(t.due);if(d!==null){if(d<0)s+=40+Math.min(30,Math.abs(d)*2);else if(d===0)s+=30;else if(d<=3)s+=20;else if(d<=7)s+=10}if(t.risk&&t.risk.trim())s+=8;if(t.state==='確認待ち')s+=5;if(t.state==='保留')s-=5;if(t.state==='完了')s=-100;return s}
+function priorityText(t){let d=dateDiff(t.due);if(t.state==='完了')return'完了';if(d!==null&&d<0)return'期限超過';if(d===0)return'本日期限';if(d!==null&&d<=3)return'期限間近';if(Number(t.importance)===3)return'重要';return'通常'}
+function render(){let open=db.tasks.filter(t=>t.state!=='完了'),late=open.filter(t=>dateDiff(t.due)!==null&&dateDiff(t.due)<0),wait=open.filter(t=>t.state==='確認待ち'),high=open.filter(t=>Number(t.importance)===3);
+$('metrics').innerHTML=[['未完了タスク',open.length+'件'],['期限超過',late.length+'件'],['確認待ち',wait.length+'件'],['重要タスク',high.length+'件']].map(x=>`<div class="card metric"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+let sorted=open.slice().sort((a,b)=>score(b)-score(a));$('priority').innerHTML=sorted.length?sorted.slice(0,6).map(t=>taskCard(t,false)).join(''):'<div class="empty">未完了のタスクはありません。</div>';
+let stats={};db.tasks.forEach(t=>stats[t.state]=(stats[t.state]||0)+1);$('statusSummary').innerHTML=Object.entries(stats).map(([k,v])=>`<span class="pill">${esc(k)}：${v}件</span>`).join('')||'<div class="empty">タスク未登録</div>';
+renderTasks();renderAdvice();$('storage').textContent=`保存先：このブラウザのlocalStorage（${KEY}）／タスク ${db.tasks.length}件・AI回答メモ ${db.aiNotes.length}件`;}
+function taskCard(t,actions=true){let d=dateDiff(t.due),tag=priorityText(t),cls=d!==null&&d<0?'bad':d===0?'amber':'muted';return `<div class="task"><div class="tasktop"><span class="${cls}"><b>${esc(tag)}</b>　重要度：${['','低','中','高'][Number(t.importance)||2]}</span><span class="muted">${esc(t.owner)} ／ ${esc(t.category)} ／ 期限 ${esc(t.due||'未設定')}</span></div><h4>${esc(t.title)}</h4><p>${esc(t.detail||'作業内容未記入')}</p>${t.risk?`<p class="bad">注意：${esc(t.risk)}</p>`:''}${actions?`<div class="row"><select data-state="${esc(t.id)}">${['未着手','進行中','確認待ち','保留','完了'].map(s=>`<option ${t.state===s?'selected':''}>${s}</option>`).join('')}</select><button class="secondary small" data-edit="${esc(t.id)}">編集</button><button class="danger small" data-del="${esc(t.id)}">削除</button></div>`:''}</div>`}
+function renderTasks(){let q=$('taskSearch').value.toLowerCase(),f=$('taskFilter').value;let list=db.tasks.filter(t=>(!f||t.state===f)&&(!q||JSON.stringify(t).toLowerCase().includes(q))).sort((a,b)=>score(b)-score(a));$('taskList').innerHTML=list.map(t=>taskCard(t,true)).join('')||'<div class="empty">該当するタスクはありません。</div>';$('taskList').querySelectorAll('[data-state]').forEach(x=>x.onchange=()=>{let t=db.tasks.find(t=>t.id===x.dataset.state);if(t){t.state=x.value;persist()}});$('taskList').querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>editTask(x.dataset.edit));$('taskList').querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{if(confirm('このタスクを削除しますか？')){db.tasks=db.tasks.filter(t=>t.id!==x.dataset.del);persist()}})}
+function renderAdvice(){let list=db.tasks.filter(t=>t.state!=='完了').sort((a,b)=>score(b)-score(a));$('advice').innerHTML=list.length?list.map(t=>`<div class="task"><b>${esc(t.title)}</b><span class="pill">${esc(priorityText(t))}</span><p>担当：${esc(t.owner)}　期限：${esc(t.due||'未設定')}　評価点：${score(t)}</p><p>次の確認：${esc(t.risk||'注意事項の記載なし。リスク有無を担当者が確認')}</p></div>`).join(''):'<div class="empty">未完了タスクはありません。</div>'}
+function resetForm(){$('taskForm').reset();$('editId').value='';$('importance').value='2';$('state').value='未着手'}
+function editTask(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;$('editId').value=t.id;$('title').value=t.title;$('owner').value=t.owner;$('category').value=t.category;$('due').value=t.due||'';$('importance').value=t.importance;$('state').value=t.state;$('detail').value=t.detail||'';$('risk').value=t.risk||'';switchTab('tasks');window.scrollTo(0,0)}
+$('taskForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value,t={id:id||('T'+Date.now()),title:$('title').value.trim(),owner:$('owner').value,category:$('category').value,due:$('due').value,importance:$('importance').value,state:$('state').value,detail:$('detail').value.trim(),risk:$('risk').value.trim(),updatedAt:new Date().toISOString()};if(!t.title)return;if(id){let i=db.tasks.findIndex(x=>x.id===id);if(i>=0)db.tasks[i]=t}else{t.createdAt=t.updatedAt;db.tasks.push(t)}resetForm();persist()};
+$('formReset').onclick=resetForm;$('taskFilter').onchange=renderTasks;$('taskSearch').oninput=renderTasks;
+$('makePrompt').onclick=()=>{let list=db.tasks.filter(t=>t.state!=='完了').sort((a,b)=>score(b)-score(a));let lines=list.map((t,i)=>`${i+1}. ${t.title}\n担当:${t.owner} / 分類:${t.category} / 期限:${t.due||'未設定'} / 状態:${t.state} / 重要度:${t.importance}\n作業内容:${t.detail||'未記入'}\n注意・リスク:${t.risk||'未記入'}`).join('\n\n');$('prompt').value=`あなたは博多じんぱちFP事務所のAI事務長を補助するAIです。\n次の業務を優先順位順に整理し、実施可能な作業案、必要資料、確認事項、完了条件を提示してください。\n安全・法令・資格業務範囲・個人情報・品質を優先し、根拠不足は推測せず「確認が必要」としてください。顧客への連絡、契約、送金、保険・投資判断など不可逆な行為は実行せず、人間の承認が必要な項目として分けてください。\n\n【未完了タスク】\n${lines||'未登録'}\n\n【出力形式】\n1. 最優先事項と理由\n2. 作業手順\n3. 必要資料・不足情報\n4. リスクと人間の承認が必要な事項\n5. 完了条件\n6. 次回確認事項`};
+$('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);alert('指示書をコピーしました。')}catch{ $('prompt').select();alert('テキストを選択しました。Ctrl+Cでコピーしてください。')}};
+$('downloadPrompt').onclick=()=>download('AI事務長_作業指示書.txt',$('prompt').value,'text/plain;charset=utf-8');
+$('saveResult').onclick=()=>{let s=$('aiResult').value.trim();if(!s){alert('記録する回答を入力してください。');return}db.aiNotes.push({at:new Date().toISOString(),text:s});persist();$('resultStatus').textContent='回答を記録しました（'+db.aiNotes.length+'件）。'};
+$('backup').onclick=()=>download('博多じんぱちFP_AI事務長バックアップ.json',JSON.stringify({format:'jinpachi-ai-manager-v1',tasks:db.tasks,aiNotes:db.aiNotes},null,2),'application/json');
+$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.format!=='jinpachi-ai-manager-v1'||!Array.isArray(x.tasks))throw Error();if(confirm('現在のタスク・回答メモを置き換えて復元しますか？')){db={tasks:x.tasks,aiNotes:Array.isArray(x.aiNotes)?x.aiNotes:[]};persist();alert('復元しました')}}catch{alert('対応するバックアップではありません。')}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('AI事務長のタスク・回答メモをすべて削除しますか？')){db={tasks:[],aiNotes:[]};persist()}};
+function switchTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='tasks')renderTasks();if(id==='assistant')renderAdvice()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function download(n,s,t){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type:t}));a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+render();
+</script></body></html>

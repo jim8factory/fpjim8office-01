@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博多じんぱちFP事務所｜予約・スケジュール管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#142b45;color:#fff;padding:22px max(16px,calc((100% - 1160px)/2))}h1{font-size:clamp(21px,4vw,29px);margin:0 0 5px}header p{margin:0;color:#d7e4f2}
+main{max-width:1160px;margin:20px auto;padding:0 16px 45px}.notice{background:#fff4df;border:1px solid #e9d29c;padding:12px 14px;border-radius:9px;font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px}.panel{background:white;border:1px solid #dce4ed;border-radius:12px;padding:16px;min-width:0;box-shadow:0 2px 8px #142b4508}
+h2{font-size:18px;color:#173b5c;margin:0 0 13px}.field{margin-bottom:10px}.field label{display:block;font-size:13px;color:#536579;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}.field textarea{min-height:65px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:8px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer;background:#1769aa;color:white}.secondary{background:#e7edf4;color:#263b52}.danger{background:#a83232}.small{padding:6px 9px;font-size:12px}.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toolbar input{flex:1;min-width:130px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat{background:#f1f6fb;border-radius:8px;padding:10px}.stat small{display:block;color:#607286}.stat strong{font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid #e4eaf0;text-align:left;vertical-align:top}th{background:#f5f8fb;color:#41566d;position:sticky;top:0}
+.tablewrap{overflow:auto;max-height:600px}.event{cursor:pointer}.event:hover{background:#f0f6fb}.tag{display:inline-block;border-radius:20px;padding:3px 7px;background:#edf3f8;font-size:11px;color:#39536b}.empty{padding:18px;color:#718096;text-align:center;font-size:13px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-head strong{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dayname{text-align:center;color:#65768a;font-size:12px;padding:5px}.day{min-height:82px;background:#f8fafc;border:1px solid #e4eaf0;border-radius:7px;padding:5px;font-size:12px}.day.muted{opacity:.45}.day.today{border:2px solid #3184bd}.day .date{font-weight:700}.day .item{display:block;background:#dcecf8;border-radius:4px;margin-top:4px;padding:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{font-size:12px;color:#6b7c8f;line-height:1.6}footer{font-size:12px;color:#68798c;margin-top:16px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.calendar .day{min-height:60px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.day{min-height:55px;padding:3px}.day .item{font-size:10px}.stats strong{font-size:17px}}
+@media print{header{background:white;color:#142b45;padding:10px 0}header p{color:#333}main{margin:0;padding:0}.notice,.no-print,#bookingForm{display:none!important}.grid{display:block}.panel{box-shadow:none;border:0;break-inside:avoid}.tablewrap{max-height:none;overflow:visible}.calendar .day{min-height:55px}}
+</style></head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>相談予約・スケジュール管理</p></header>
+<main>
+<div class="notice"><b>保存・通知について：</b>この試作版は入力データを利用中のブラウザ内に保存します。メール送信、顧客への自動通知、Googleカレンダー同期、複数端末同期はありません。予約確定・変更・キャンセルは、別途お客様へ連絡して確認してください。</div>
+<div class="stats"><div class="stat"><small>登録予約</small><strong id="total">0</strong></div><div class="stat"><small>本日の予約</small><strong id="todayCount">0</strong></div><div class="stat"><small>未完了</small><strong id="pending">0</strong></div></div>
+<div class="grid">
+<section class="panel">
+<h2>予約の登録・編集</h2>
+<form id="bookingForm">
+<input type="hidden" id="bookingId">
+<div class="field"><label for="client">顧客名 *</label><input id="client" required maxlength="100" list="clientOptions" placeholder="顧客名を入力"><datalist id="clientOptions"></datalist></div>
+<div class="row">
+<div class="field"><label for="date">相談日 *</label><input id="date" type="date" required></div>
+<div class="field"><label for="start">開始時刻 *</label><input id="start" type="time" required value="10:00"></div>
+</div>
+<div class="row">
+<div class="field"><label for="end">終了時刻 *</label><input id="end" type="time" required value="11:00"></div>
+<div class="field"><label for="method">相談方法</label><select id="method"><option>オンライン</option><option>電話</option><option>対面</option><option>メール</option><option>その他</option></select></div>
+</div>
+<div class="field"><label for="topic">相談メニュー</label><select id="topic"><option>初回相談</option><option>家計診断</option><option>ライフプラン</option><option>資産形成相談</option><option>保険・保障相談</option><option>年金・社会保障相談</option><option>個人事業主・経営者相談</option><option>継続相談・定期面談</option><option>その他</option></select></div>
+<div class="row">
+<div class="field"><label for="status">予約状況</label><select id="status"><option>仮予約</option><option>確定</option><option>実施済み</option><option>キャンセル</option><option>変更待ち</option><option>無断欠席</option></select></div>
+<div class="field"><label for="staff">担当者</label><input id="staff" maxlength="80" placeholder="担当者名"></div>
+</div>
+<div class="field"><label for="contact">連絡先（必要な場合のみ）</label><input id="contact" maxlength="120" placeholder="電話・メール等"></div>
+<div class="field"><label for="memo">準備事項・内部メモ</label><textarea id="memo" maxlength="2000"></textarea></div>
+<div class="actions no-print"><button class="btn" type="submit">予約を保存</button><button class="btn secondary" type="button" id="clear">入力クリア</button><button class="btn danger" type="button" id="remove">予約を削除</button></div>
+</form>
+<p class="muted">予約時間が重複する場合は警告します。警告は同一担当者・同一時間帯の登録予約を対象とした簡易チェックです。</p>
+</section>
+<section class="panel">
+<div class="calendar-head no-print"><button class="btn secondary small" id="prev">‹ 前月</button><strong id="monthLabel"></strong><button class="btn secondary small" id="next">翌月 ›</button></div>
+<div class="calendar" id="calendar"></div>
+<div class="actions no-print"><button class="btn secondary small" id="showAll">全予約一覧</button><button class="btn secondary small" id="export">CSV出力</button><button class="btn secondary small" id="backup">JSONバックアップ</button><label class="btn secondary small" for="restore">JSON読込</label><input type="file" id="restore" accept=".json,application/json" hidden><button class="btn secondary small" id="print">印刷・PDF保存</button></div>
+<h2 id="listTitle">予約一覧</h2>
+<div class="toolbar no-print"><input id="filter" placeholder="顧客名・メニュー・担当者で検索"><select id="statusFilter"><option value="">すべての状況</option><option>仮予約</option><option>確定</option><option>実施済み</option><option>キャンセル</option><option>変更待ち</option><option>無断欠席</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>日時</th><th>顧客・メニュー</th><th>方法・担当</th><th>状況</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+</section>
+</div>
+<footer>博多じんぱちFP事務所｜予約管理補助ツール。予約の確定連絡・個人情報の管理・キャンセル規程は別途整備してください。</footer>
+</main>
+<script>
+const KEY='jinpachi_fp_bookings_v1';let bookings=[],view=new Date();view.setDate(1);let chosen=null;
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(bookings));render();}
+function load(){try{let a=JSON.parse(localStorage.getItem(KEY)||'[]');bookings=Array.isArray(a)?a:[]}catch(e){bookings=[]}render();}
+function makeId(){return 'B'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function render(){
+ $('total').textContent=bookings.length;$('todayCount').textContent=bookings.filter(b=>b.date===today()&&b.status!=='キャンセル').length;$('pending').textContent=bookings.filter(b=>['仮予約','確定','変更待ち'].includes(b.status)).length;
+ const names=[...new Set(bookings.map(b=>b.client).filter(Boolean))];$('clientOptions').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+ renderCalendar();renderRows();
+}
+function renderCalendar(){
+ const y=view.getFullYear(),m=view.getMonth();$('monthLabel').textContent=`${y}年${m+1}月`;
+ const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),names=['日','月','火','水','木','金','土'];
+ $('calendar').innerHTML=names.map(n=>`<div class="dayname">${n}</div>`).join('');
+ for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ let items=bookings.filter(b=>b.date===iso&&b.status!=='キャンセル').sort((a,b)=>a.start.localeCompare(b.start));
+ $('calendar').insertAdjacentHTML('beforeend',`<div class="day ${d.getMonth()!==m?'muted':''} ${iso===today()?'today':''}"><span class="date">${d.getDate()}</span>${items.slice(0,3).map(b=>`<span class="item" title="${esc(b.client)} ${esc(b.start)}">${esc(b.start)} ${esc(b.client)}</span>`).join('')}${items.length>3?`<span>ほか${items.length-3}件</span>`:''}</div>`);
+ }
+}
+function renderRows(){
+ const q=$('filter').value.trim().toLowerCase(),s=$('statusFilter').value;
+ let arr=bookings.filter(b=>(!s||b.status===s)&&[b.client,b.topic,b.staff,b.method].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ $('bookingRows').innerHTML=arr.length?arr.map(b=>`<tr class="event" data-id="${esc(b.id)}"><td>${esc(b.date)}<br><b>${esc(b.start)}–${esc(b.end)}</b></td><td><b>${esc(b.client)}</b><br><small>${esc(b.topic)}</small></td><td>${esc(b.method)}<br><small>${esc(b.staff||'担当未設定')}</small></td><td><span class="tag">${esc(b.status)}</span></td></tr>`).join(''):'<tr><td colspan="4" class="empty">予約はありません。</td></tr>';
+ document.querySelectorAll('[data-id]').forEach(tr=>tr.onclick=()=>edit(tr.dataset.id));
+}
+function clearForm(){ $('bookingForm').reset();$('bookingId').value='';$('date').value=today();$('start').value='10:00';$('end').value='11:00';$('status').value='仮予約';chosen=null;$('remove').disabled=true;}
+function edit(id){let b=bookings.find(x=>x.id===id);if(!b)return;chosen=id;Object.entries({bookingId:'id',client:'client',date:'date',start:'start',end:'end',method:'method',topic:'topic',status:'status',staff:'staff',contact:'contact',memo:'memo'}).forEach(([field,key])=>$(field).value=b[key]||'');$('remove').disabled=false;window.scrollTo({top:0,behavior:'smooth'});}
+$('bookingForm').onsubmit=e=>{e.preventDefault();let data={id:$('bookingId').value||makeId(),client:$('client').value.trim(),date:$('date').value,start:$('start').value,end:$('end').value,method:$('method').value,topic:$('topic').value,status:$('status').value,staff:$('staff').value.trim(),contact:$('contact').value.trim(),memo:$('memo').value.trim()};
+ if(data.end<=data.start){alert('終了時刻は開始時刻より後に設定してください。');return;}
+ const conflicts=bookings.filter(b=>b.id!==data.id&&b.date===data.date&&b.status!=='キャンセル'&&data.status!=='キャンセル'&&b.staff===data.staff&&data.start<b.end&&data.end>b.start);
+ if(conflicts.length&&!confirm('同じ担当者の予約時間が重複しています。保存しますか？'))return;
+ const i=bookings.findIndex(b=>b.id===data.id);if(i>=0)bookings[i]=data;else bookings.push(data);persist();clearForm();alert('予約を保存しました。');};
+$('remove').onclick=()=>{let id=$('bookingId').value;if(!id)return;if(!confirm('この予約を削除しますか？'))return;bookings=bookings.filter(b=>b.id!==id);persist();clearForm();};
+$('clear').onclick=clearForm;$('new')?.addEventListener('click',clearForm);
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar();};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar();};
+$('filter').oninput=renderRows;$('statusFilter').onchange=renderRows;$('showAll').onclick=()=>{$('filter').value='';$('statusFilter').value='';renderRows();$('listTitle').textContent='全予約一覧';};
+$('print').onclick=()=>window.print();
+$('export').onclick=()=>{const rows=[['予約ID','日付','開始','終了','顧客','メニュー','方法','状況','担当','連絡先','メモ'],...bookings.map(b=>[b.id,b.date,b.start,b.end,b.client,b.topic,b.method,b.status,b.staff,b.contact,b.memo])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('jinpachi_fp_bookings.csv',csv,'text/csv;charset=utf-8');};
+$('backup').onclick=()=>download('jinpachi_fp_bookings.json',JSON.stringify({version:1,bookings},null,2),'application/json');
+$('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),a=Array.isArray(d)?d:d.bookings;if(!Array.isArray(a))throw Error();if(!confirm(`${a.length}件の予約を読み込みます。同じIDは上書きします。続けますか？`))return;a.forEach(b=>{if(!b.id||!b.date||!b.client)return;let i=bookings.findIndex(x=>x.id===b.id);if(i<0)bookings.push(b);else bookings[i]=b;});persist();alert('バックアップを読み込みました。');}catch(err){alert('JSONファイルを確認してください。');}finally{e.target.value='';}};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('remove').disabled=true;clearForm();load();
+</script></body></html>

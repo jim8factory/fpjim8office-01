@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博多じんぱちFP事務所｜相談・診断レポート作成</title>
+<style>
+:root{--navy:#18324b;--blue:#28658a;--pale:#eef4f8;--line:#d5dee6;--ink:#243342;--muted:#647586;--gold:#b58a42}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100% - 1180px)/2))}
+header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#d9e5ed;font-size:13px}
+main{max-width:1180px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 12px #2030400a}
+h2{font-size:17px;color:var(--navy);margin:0 0 14px;border-bottom:2px solid var(--pale);padding-bottom:9px}
+h3{font-size:14px;color:var(--blue);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{display:flex;flex-direction:column;gap:4px}.wide{grid-column:1/-1}
+label{font-size:12px;color:var(--muted);font-weight:650}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5de;border-radius:7px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #9cc5df;border-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{border:0;border-radius:7px;padding:9px 13px;font-weight:650;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef3;color:var(--navy)}button.danger{background:#a94343}
+button:hover{filter:brightness(.96)}
+.preview{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+.paper{padding:24px;border:1px solid var(--line);border-radius:8px;background:white;min-height:400px}
+.paper .brand{font-size:12px;color:var(--gold);letter-spacing:.08em;font-weight:700}
+.paper h1{font-size:22px;color:var(--navy);margin:5px 0 14px}
+.paper h2{font-size:15px;margin:18px 0 7px;padding-bottom:5px}
+.paper p{white-space:pre-wrap;margin:5px 0;font-size:13px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:12px;background:var(--pale);padding:10px;border-radius:6px}
+.meta b{color:var(--navy)}.empty{color:#8b98a5;font-style:italic}
+.notice{font-size:11px;color:var(--muted);background:#f6f8fa;padding:10px;border-radius:7px;margin-top:12px}
+.status{font-size:12px;color:#28634c;min-height:18px;margin-top:8px}
+@media(max-width:850px){main{grid-template-columns:1fr}.preview{position:static;max-height:none}}
+@media print{body{background:white}header,.editor,.actions,.notice,.status{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview{position:static;max-height:none;overflow:visible;border:0;padding:0;box-shadow:none}.paper{border:0;padding:10mm}.panel{border:0;box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<header><h1>博多じんぱちFP事務所</h1><p>相談・診断レポート作成システム｜第13段階</p></header>
+<main>
+<section class="panel editor">
+<h2>レポート入力</h2>
+<div class="grid">
+<div class="field"><label for="client">顧客名</label><input id="client" placeholder="例：山田 花子"></div>
+<div class="field"><label for="date">相談日</label><input id="date" type="date"></div>
+<div class="field"><label for="staff">担当者</label><input id="staff" value="博多じんぱちFP事務所"></div>
+<div class="field"><label for="theme">相談テーマ</label><select id="theme"><option>総合家計相談</option><option>家計・収支改善</option><option>ライフプラン</option><option>資産形成</option><option>保険・保障</option><option>年金・社会保障</option><option>住宅・住宅ローン</option><option>個人事業主・経営者</option><option>その他</option></select></div>
+<div class="field wide"><label for="purpose">相談目的</label><textarea id="purpose" placeholder="今回の相談で確認・解決したいこと"></textarea></div>
+<div class="field wide"><label for="hearing">ヒアリング内容・顧客の希望</label><textarea id="hearing" placeholder="本人の希望、家族構成、収入・支出、将来予定など"></textarea></div>
+<div class="field wide"><label for="facts">現状分析・確認した数値</label><textarea id="facts" placeholder="確認資料と数値、前提条件を記載。未確認の数値は未確認と明記"></textarea></div>
+<div class="field wide"><label for="issues">課題と優先順位</label><textarea id="issues" placeholder="1. 最優先課題&#10;2. 次に取り組む課題&#10;3. 中長期の課題"></textarea></div>
+<div class="field wide"><label for="proposal">改善提案・選択肢の比較</label><textarea id="proposal" placeholder="案A・案Bなど、メリット、注意点、費用、実行条件を比較"></textarea></div>
+<div class="field wide"><label for="plan">行動計画</label><textarea id="plan" placeholder="担当者／実施内容／期限／確認方法／次回面談"></textarea></div>
+<div class="field wide"><label for="documents">確認資料・不足資料</label><textarea id="documents" placeholder="確認済み資料と、追加で確認が必要な資料"></textarea></div>
+<div class="field wide"><label for="caveats">前提・未確認事項・注意点</label><textarea id="caveats" placeholder="試算条件、制度確認日、未確認事項、専門家への確認事項"></textarea></div>
+<div class="field wide"><label for="next">次回確認予定</label><input id="next" type="text" placeholder="例：2027年1月中旬／家計実績を確認"></div>
+</div>
+<div class="actions">
+<button id="refresh">プレビュー更新</button><button class="secondary" id="save">このブラウザに保存</button><button class="secondary" id="load">保存データ読込</button><button class="secondary" id="export">JSON書き出し</button><button class="secondary" id="import">JSON読込</button><button class="secondary" id="csv">入力内容CSV</button><button id="print">印刷・PDF保存</button><button class="danger" id="clear">入力消去</button>
+<input id="file" type="file" accept="application/json" hidden>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="notice">このアプリは入力内容を整理してレポート化する補助ツールです。入力データは原則このブラウザ内で扱います。サーバー送信・顧客管理アプリとの自動連携・AIによる自動診断はありません。個人情報を含むデータの保存・共有には十分注意してください。</div>
+</section>
+<section class="panel preview">
+<h2>レポートプレビュー</h2>
+<article class="paper" id="paper">
+<div class="brand">HAKATA JINPACHI FINANCIAL PLANNING</div>
+<h1>FP相談・診断レポート</h1>
+<div class="meta"><div><b>顧客：</b><span id="p-client">未入力</span></div><div><b>相談日：</b><span id="p-date">未入力</span></div><div><b>担当：</b><span id="p-staff">未入力</span></div><div><b>テーマ：</b><span id="p-theme">総合家計相談</span></div></div>
+<div id="sections"></div>
+<p style="margin-top:22px;font-size:11px;color:#647586">博多じんぱちFP事務所｜本書は記載された情報・前提条件に基づく相談整理資料です。将来の結果を保証するものではありません。</p>
+</article>
+</section>
+</main>
+<script>
+const ids=['client','date','staff','theme','purpose','hearing','facts','issues','proposal','plan','documents','caveats','next'];
+const titles={purpose:'1. 相談目的',hearing:'2. ヒアリング内容・顧客の希望',facts:'3. 現状分析・確認した数値',issues:'4. 課題と優先順位',proposal:'5. 改善提案・選択肢の比較',plan:'6. 行動計画',documents:'7. 確認資料・不足資料',caveats:'8. 前提・未確認事項・注意点',next:'9. 次回確認予定'};
+const $=id=>document.getElementById(id);
+function data(){return Object.fromEntries(ids.map(id=>[id,$(id).value]));}
+function setData(d){ids.forEach(id=>{if(d&&d[id]!==undefined)$(id).value=d[id]});render();}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const d=data();
+ $('p-client').textContent=d.client||'未入力';$('p-date').textContent=d.date||'未入力';$('p-staff').textContent=d.staff||'未入力';$('p-theme').textContent=d.theme||'未入力';
+ $('sections').innerHTML=Object.keys(titles).map(k=>`<section><h2>${titles[k]}</h2><p class="${d[k]?'':'empty'}">${d[k]?safe(d[k]):'未記入'}</p></section>`).join('');
+}
+function msg(s){$('status').textContent=s;}
+function download(name,content,type){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('refresh').onclick=()=>{render();msg('プレビューを更新しました。')};
+$('save').onclick=()=>{localStorage.setItem('jinpachi_fp_report_v1',JSON.stringify(data()));msg('このブラウザに保存しました。')};
+$('load').onclick=()=>{const s=localStorage.getItem('jinpachi_fp_report_v1');if(!s){msg('保存データがありません。');return}try{setData(JSON.parse(s));msg('保存データを読み込みました。')}catch(e){msg('保存データを読み込めません。')}};
+$('export').onclick=()=>download('jinpachi_fp_report.json',JSON.stringify(data(),null,2),'application/json');
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{setData(JSON.parse(await f.text()));msg('JSONを読み込みました。')}catch(err){msg('JSON形式を確認してください。')}e.target.value=''};
+$('csv').onclick=()=>{const d=data();const rows=[['項目','内容'],...ids.map(id=>[id,d[id]])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('jinpachi_fp_report.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('print').onclick=()=>{render();window.print()};
+$('clear').onclick=()=>{if(!confirm('入力内容をすべて消去しますか？'))return;ids.forEach(id=>$(id).value='');$('staff').value='博多じんぱちFP事務所';$('theme').value='総合家計相談';render();msg('入力欄を消去しました。保存済みデータは残っています。')};
+ids.forEach(id=>$(id).addEventListener('input',render));
+$('date').value=new Date().toISOString().slice(0,10);render();
+</script>
+</body></html>
